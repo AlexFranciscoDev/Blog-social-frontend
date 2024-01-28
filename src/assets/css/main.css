@@ -1,0 +1,24 @@
+/* Imports */
+@import url("./header/index.css");
+
+/* Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;800&display=swap');
+
+/* Varriables */
+:root {
+    --typography: 'Poppins', sans-serif;
+    --main-color: #40e0d0;
+    --text-size: 17px;
+}
+
+* {
+    font-family: Arial;
+    margin: 0px;
+    padding: 0px;
+}
+
+body {
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
