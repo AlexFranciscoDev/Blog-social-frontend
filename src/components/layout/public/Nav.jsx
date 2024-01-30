@@ -1,25 +1,21 @@
-import React from 'react'
+import React from 'react';
+import { Link, NavLink } from 'react-router-dom';
 
 export const Nav = () => {
     return (
         <>
             <header className='navbar'>
-                <h3 className='logo'>Social blog</h3>
+                <Link to='/' className='link'>
+                    <h3 className='logo'>Social blog</h3>
+                </Link>
                 <div className='navbar-btn'>
-                    <button className='btn'>Sign up</button>
-                    <button className='btn'>Log in</button>
+                    <Link to='/login'>
+                        <button className='btn'>Log in</button>
+                    </Link>
+                    <Link to='/signup'>
+                        <button className='btn'>Sign up</button>
+                    </Link>
                 </div>
-            </header>
-            <header className='navbar'>
-                <h3 className='logo'>Social blog</h3>
-                <nav>
-                    <ul className='navbar-list'>
-                        <li><a href="">Discover</a></li>
-                        <li><a href="">My posts</a></li>
-                        <li><a href="">Profile</a></li>
-                        <li><a href="">Logout</a></li>
-                    </ul>
-                </nav>
             </header>
         </>
     )
