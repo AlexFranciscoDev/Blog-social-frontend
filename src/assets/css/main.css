@@ -9,6 +9,7 @@
     --typography: 'Poppins', sans-serif;
     --main-color: #40e0d0;
     --text-size: 17px;
+    --gray: #ccc;
 }
 
 * {
@@ -25,4 +26,51 @@ body {
 
 .link {
     text-decoration: none;
+}
+
+.container {
+    padding: 40px 5%;
+}
+
+/* SIGN UP STYLES */
+.signup {
+    display: flex;
+    align-items: center;
+}
+
+.section-img {
+    width: 50%;
+    z-index:1;
+}
+
+.section-form {
+    width: 100%;
+    padding: 4%;
+    -webkit-box-shadow: 3px 1px 15px -4px rgba(0, 0, 0, 0.44);
+    -moz-box-shadow: 3px 1px 15px -4px rgba(0, 0, 0, 0.44);
+    box-shadow: 3px 1px 15px -4px rgba(0, 0, 0, 0.44);
+    border-radius: 40px;
+}
+
+.form-row {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    width: 100%;
+}
+
+input {
+    width: 100%;
+    display: block;
+    padding: 15px 0px;
+    border-radius: 10px;
+    border: 1px solid var(--gray);
+}
+
+label {
+    font-family: var(--typography);
+    margin-bottom: 10px;
 }

@@ -3,12 +3,21 @@
     height: 60px;
     margin: 0 auto;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding: 20px 5%;
+    padding: 20px 0px;
     -webkit-box-shadow: 3px 1px 15px -4px rgba(0, 0, 0, 0.44);
     -moz-box-shadow: 3px 1px 15px -4px rgba(0, 0, 0, 0.44);
     box-shadow: 3px 1px 15px -4px rgba(0, 0, 0, 0.44);
+    
+    z-index: 999;
+    width: 100%;
+    background: white;
+}
+.container-navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 5%;
+    width: 100%;
 }
 
 .navbar-btn {
@@ -69,4 +78,5 @@
 .navbar-list li a:hover {
     color: var(--main-color);
 }
+
 

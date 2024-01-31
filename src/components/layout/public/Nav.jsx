@@ -5,16 +5,18 @@ export const Nav = () => {
     return (
         <>
             <header className='navbar'>
-                <Link to='/' className='link'>
-                    <h3 className='logo'>Social blog</h3>
-                </Link>
-                <div className='navbar-btn'>
-                    <Link to='/login'>
-                        <button className='btn'>Log in</button>
+                <div className="container-navbar">
+                    <Link to='/' className='link'>
+                        <h3 className='logo'>Social blog</h3>
                     </Link>
-                    <Link to='/signup'>
-                        <button className='btn'>Sign up</button>
-                    </Link>
+                    <div className='navbar-btn'>
+                        <Link to='/login'>
+                            <button className='btn'>Log in</button>
+                        </Link>
+                        <Link to='/signup'>
+                            <button className='btn'>Sign up</button>
+                        </Link>
+                    </div>
                 </div>
             </header>
         </>
