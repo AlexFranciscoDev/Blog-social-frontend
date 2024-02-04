@@ -1,7 +1,43 @@
 import React from 'react'
+import { Link } from 'react-router-dom';
+import { useForm } from '../../hooks/useForm';
 
 export const Login = () => {
+  const login = (e) => {
+    e.preventDefault();
+    const target = e.target;
+    const { value, prueba } = useForm(target);
+    console.log('prueba');
+    console.log(value);
+    console.log(prueba);
+  }
   return (
-    <div>Login</div>
+    <div className='container'>
+      <div className="signup">
+        <div className="section-img">
+          <h1 className='header-login'>Welcome to Our Digital Square: Where Connections Come to Life</h1>
+          <img className='img-login' src="../src/assets/img/blog-login.svg" alt='signup' />
+        </div>
+        <div className='section-form'>
+
+          <form action="" onSubmit={login}>
+            <div className='form-row'>
+              <div className='form-group'>
+                <label htmlFor="email">Email</label><br/>
+                <input type="email" name="email" id="email" />
+              </div>
+            </div>
+            <div className='form-row'>
+              <div className='form-group'>
+                <label htmlFor="password">Password</label>  <br />
+                <input type="password" name="password" id="password" />
+              </div>
+            </div>
+            <p>You don't have an account? <Link to='/signup' className='link'>Sign up</Link></p>
+            <input type="submit" value="Log in" className='btn' />
+          </form>
+        </div>
+      </div>
+    </div>
   )
 }

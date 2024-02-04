@@ -13,7 +13,7 @@
 }
 
 * {
-    font-family: Arial;
+    font-family: var(--typography);
     margin: 0px;
     padding: 0px;
 }
@@ -26,10 +26,11 @@ body {
 
 .link {
     text-decoration: none;
+    color: var(--main-color);
 }
 
 .container {
-    padding: 40px 5%;
+    padding: 50px 5%;
 }
 
 /* SIGN UP STYLES */
@@ -41,11 +42,33 @@ body {
 .section-img {
     width: 50%;
     z-index:1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.img-home {
+    width: 80%;
+    z-index:1;
+}
+
+.img-login {
+    margin-top: 50px;
+    width: 60%;
+}
+
+.header-login {
+    font-family: var(--typography);
+    font-size: 30px;
+    font-weight: 400;
+    text-align: center;
 }
 
 .section-form {
-    width: 100%;
+    width: 50%;
     padding: 4%;
+    margin: 0px 3%;
     -webkit-box-shadow: 3px 1px 15px -4px rgba(0, 0, 0, 0.44);
     -moz-box-shadow: 3px 1px 15px -4px rgba(0, 0, 0, 0.44);
     box-shadow: 3px 1px 15px -4px rgba(0, 0, 0, 0.44);
@@ -55,7 +78,7 @@ body {
 .form-row {
     display: flex;
     gap: 30px;
-    margin-bottom: 20px;
+    margin-bottom: 5px;
 }
 
 .form-group {
@@ -65,7 +88,9 @@ body {
 input {
     width: 100%;
     display: block;
-    padding: 15px 0px;
+    padding: 15px 5px;
+    margin-top: 7px;
+    margin-bottom: 7px;
     border-radius: 10px;
     border: 1px solid var(--gray);
 }
@@ -73,4 +98,26 @@ input {
 label {
     font-family: var(--typography);
     margin-bottom: 10px;
+}
+
+.message-error {
+    color: red;
+}
+
+.alert {
+    width: 60%;
+    display: block;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    font-family: var(--typography);
+}
+
+.alert-success {
+    background: #0FFF95;
+}
+
+.alert-danger {
+    background: red;
 }
