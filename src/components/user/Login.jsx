@@ -1,15 +1,33 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Link } from 'react-router-dom';
 import { useForm } from '../../hooks/useForm';
+import { Global } from '../../helpers/Global';
 
 export const Login = () => {
-  const login = (e) => {
+  const [ loggedIn, setLoggedIn ] = useState('');
+  const { form, changed } = useForm({});
+  const [ errorMessage, setErrorMessage ] = useState('');
+
+  const login = async (e) => {
     e.preventDefault();
-    const target = e.target;
-    const { value, prueba } = useForm(target);
-    console.log('prueba');
-    console.log(value);
-    console.log(prueba);
+    const userLogin = form;
+    console.log(userLogin);
+    const request = await fetch(Global.url + 'user/login', {
+      method: 'POST',
+      body: JSON.stringify(form),
+      headers: {
+        'Content-Type': 'application/json'
+      }
+    });
+    const data = await request.json();
+    console.log(data);
+    data.status === 'Success' ? setLoggedIn('User logged in') : setLoggedIn('Error');
+    if (data.status === 'Success') {
+      setLoggedIn('User Logged in');
+    } else {
+      setLoggedIn('Error');
+      setErrorMessage(data.message);
+    }
   }
   return (
     <div className='container'>
@@ -19,18 +37,19 @@ export const Login = () => {
           <img className='img-login' src="../src/assets/img/blog-login.svg" alt='signup' />
         </div>
         <div className='section-form'>
-
+          {loggedIn == 'Saved' && <span className='alert alert-success'>You logged in succesfully</span>}
+          {loggedIn == 'Error' && <span className='alert alert-danger'>{errorMessage}</span>}
           <form action="" onSubmit={login}>
             <div className='form-row'>
               <div className='form-group'>
-                <label htmlFor="email">Email</label><br/>
-                <input type="email" name="email" id="email" />
+                <label htmlFor="email">Email</label><br />
+                <input type="email" name="email" id="email" onChange={changed} />
               </div>
             </div>
             <div className='form-row'>
               <div className='form-group'>
                 <label htmlFor="password">Password</label>  <br />
-                <input type="password" name="password" id="password" />
+                <input type="password" name="password" id="password" onChange={changed} />
               </div>
             </div>
             <p>You don't have an account? <Link to='/signup' className='link'>Sign up</Link></p>
