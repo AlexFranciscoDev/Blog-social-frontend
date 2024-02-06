@@ -2,16 +2,19 @@ import React, { useState } from 'react'
 import { Link } from 'react-router-dom';
 import { useForm } from '../../hooks/useForm';
 import { Global } from '../../helpers/Global';
+import useAuth from '../../hooks/useAuth';
 
 export const Login = () => {
   const [ loggedIn, setLoggedIn ] = useState('');
   const { form, changed } = useForm({});
   const [ errorMessage, setErrorMessage ] = useState('');
+  const { auth } = useAuth();
+  console.log(auth);
+  const [ nombre, setNombre ] = useState('');
 
   const login = async (e) => {
     e.preventDefault();
     const userLogin = form;
-    console.log(userLogin);
     const request = await fetch(Global.url + 'user/login', {
       method: 'POST',
       body: JSON.stringify(form),
@@ -20,10 +23,10 @@ export const Login = () => {
       }
     });
     const data = await request.json();
-    console.log(data);
-    data.status === 'Success' ? setLoggedIn('User logged in') : setLoggedIn('Error');
     if (data.status === 'Success') {
-      setLoggedIn('User Logged in');
+      setLoggedIn('Logged in');
+      localStorage.setItem('user', JSON.stringify(data.user));
+      localStorage.setItem('token', data.token);
     } else {
       setLoggedIn('Error');
       setErrorMessage(data.message);
@@ -34,10 +37,11 @@ export const Login = () => {
       <div className="signup">
         <div className="section-img">
           <h1 className='header-login'>Welcome to Our Digital Square: Where Connections Come to Life</h1>
+          <h3>{auth.user.name}</h3>
           <img className='img-login' src="../src/assets/img/blog-login.svg" alt='signup' />
         </div>
         <div className='section-form'>
-          {loggedIn == 'Saved' && <span className='alert alert-success'>You logged in succesfully</span>}
+          {loggedIn == 'Logged in' && <span className='alert alert-success'>You logged in succesfully</span>}
           {loggedIn == 'Error' && <span className='alert alert-danger'>{errorMessage}</span>}
           <form action="" onSubmit={login}>
             <div className='form-row'>

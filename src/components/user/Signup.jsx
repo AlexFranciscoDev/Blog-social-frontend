@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import * as Yup from 'yup';
 import { useFormik } from 'formik';
 import { Global } from '../../helpers/Global';
+import useAuth from '../../hooks/useAuth';
 
 const validationSchema = Yup.object().shape({
   name: Yup.string()
@@ -24,7 +25,7 @@ const validationSchema = Yup.object().shape({
 })
 
 export const Signup = () => {
-
+ 
   const [newUser, setNewUser] = useState({});
   const [saved, setSaved] = useState('Saving user');
 
