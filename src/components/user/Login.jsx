@@ -1,8 +1,9 @@
-import React, { useState } from 'react'
+import React, { useContext, useState } from 'react'
 import { Link } from 'react-router-dom';
 import { useForm } from '../../hooks/useForm';
 import { Global } from '../../helpers/Global';
 import useAuth from '../../hooks/useAuth';
+
 
 export const Login = () => {
   const [ loggedIn, setLoggedIn ] = useState('');
@@ -37,7 +38,6 @@ export const Login = () => {
       <div className="signup">
         <div className="section-img">
           <h1 className='header-login'>Welcome to Our Digital Square: Where Connections Come to Life</h1>
-          <h3>{auth.user.name}</h3>
           <img className='img-login' src="../src/assets/img/blog-login.svg" alt='signup' />
         </div>
         <div className='section-form'>

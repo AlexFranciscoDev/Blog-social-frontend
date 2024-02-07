@@ -68,6 +68,7 @@
 .navbar-list li {
     transition: all 300ms ease-in-out;
     color: black;
+    line-height: 45px;
 }
 
 
@@ -79,4 +80,7 @@
     color: var(--main-color);
 }
 
-
+.navbar-container {
+    display: inline-block;
+    vertical-align: middle;
+}

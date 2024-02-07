@@ -31,7 +31,7 @@ export const AuthProvider = ({ children }) => {
         });
         const data = await request.json();
         // Cambiamos el valor de auth
-        setAuth(data);
+        setAuth(data.user);
     }
 
     return (

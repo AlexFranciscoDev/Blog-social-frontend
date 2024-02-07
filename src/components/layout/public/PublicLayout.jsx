@@ -1,13 +1,17 @@
 import React from 'react';
-import { Outlet } from 'react-router-dom';
+import { Outlet, Navigate } from 'react-router-dom';
 import { Header } from './Header';
+import useAuth from '../../../hooks/useAuth';
 
 export const PublicLayout = () => {
+  const { auth } = useAuth();
+  console.log('auth');
+  console.log(auth);
   return (
     <>
         <Header></Header>
         <section>
-            <Outlet/>
+            {!auth._id ? <Outlet/> : <Navigate to='/blog' />}
         </section>
     </>
   )
