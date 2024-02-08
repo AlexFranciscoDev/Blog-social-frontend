@@ -5,8 +5,11 @@ import { PublicLayout } from '../components/layout/public/PublicLayout';
 import { PrivateLayout } from '../components/layout/private/PrivateLayout';
 import { Login } from '../components/user/Login';
 import { Signup } from '../components/user/Signup';
-import { Discover } from '../components/layout/private/posts/Discover';
+import { Discover } from '../components/post/Discover';
 import useAuth from '../hooks/useAuth';
+import { Posts } from '../components/post/Posts';
+import { Profile } from '../components/user/Profile';
+import { Logout } from '../components/user/Logout';
 
 export const Routing = () => {
   return (
@@ -21,6 +24,9 @@ export const Routing = () => {
             <Route path='/blog' element={<PrivateLayout />}>
               <Route index element={<Discover/>}></Route>
               <Route path='discover' element={<Discover/>}></Route>
+              <Route path='posts/:id' element={<Posts/>}></Route>
+              <Route path='user/:id' element={<Profile/>}></Route>
+              <Route path='logout' element={<Logout/>}></Route>
             </Route>
             <Route path='*' element={
               <>

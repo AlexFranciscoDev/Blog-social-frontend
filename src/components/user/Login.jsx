@@ -1,5 +1,5 @@
 import React, { useContext, useState } from 'react'
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useForm } from '../../hooks/useForm';
 import { Global } from '../../helpers/Global';
 import useAuth from '../../hooks/useAuth';
@@ -10,8 +10,8 @@ export const Login = () => {
   const { form, changed } = useForm({});
   const [ errorMessage, setErrorMessage ] = useState('');
   const { auth } = useAuth();
-  console.log(auth);
   const [ nombre, setNombre ] = useState('');
+  const navigate = useNavigate();
 
   const login = async (e) => {
     e.preventDefault();
@@ -32,6 +32,9 @@ export const Login = () => {
       setLoggedIn('Error');
       setErrorMessage(data.message);
     }
+    setTimeout(() => {
+      window.location.reload();
+    }, 1500)
   }
   return (
     <div className='container'>
