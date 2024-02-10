@@ -1,7 +1,17 @@
-import React from 'react'
+import React, { useEffect } from 'react'
+import { useNavigate } from 'react-router-dom';
 
-export const Logout = () => {
+export const Logout = () => { 
+  const navigate = useNavigate();
+  useEffect(() => {
+    setTimeout(() => {
+      localStorage.clear();
+      window.location.reload();
+    }, 1500)
+  })
+
+  
   return (
-    <div>Logout</div>
+    <div className='container'>Cerrando sesión...</div>
   )
 }

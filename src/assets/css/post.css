@@ -1,0 +1,54 @@
+.posts-container {
+    padding: 3%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, minmax(200px, auto));
+    gap: 30px;
+}
+
+.post {
+    -webkit-box-shadow: 7px 6px 15px -3px rgba(0, 0, 0, 0.19);
+    -moz-box-shadow: 7px 6px 15px -3px rgba(0, 0, 0, 0.19);
+    box-shadow: 7px 6px 15px -3px rgba(0, 0, 0, 0.19);
+    border-radius: 10px;
+    padding: 0px;
+}
+
+.post-img {
+    width: 100%;
+    border-radius: 10px 10px 0px 0px;
+}
+
+.post-contain {
+    padding: 9px 20px 15px;
+}
+
+.post-title {
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.post-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.post-author {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.post1 {
+    background: red;
+}
+
+.post2 {
+    background: blue;
+}
+
+.post3 {
+    background: yellow;
+}

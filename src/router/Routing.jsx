@@ -10,6 +10,7 @@ import useAuth from '../hooks/useAuth';
 import { Posts } from '../components/post/Posts';
 import { Profile } from '../components/user/Profile';
 import { Logout } from '../components/user/Logout';
+import { New } from '../components/post/New';
 
 export const Routing = () => {
   return (
@@ -24,6 +25,7 @@ export const Routing = () => {
             <Route path='/blog' element={<PrivateLayout />}>
               <Route index element={<Discover/>}></Route>
               <Route path='discover' element={<Discover/>}></Route>
+              <Route path='new' element={<New/>}></Route>
               <Route path='posts/:id' element={<Posts/>}></Route>
               <Route path='user/:id' element={<Profile/>}></Route>
               <Route path='logout' element={<Logout/>}></Route>
