@@ -5,7 +5,6 @@ import { Global } from '../../../helpers/Global';
 
 export const Nav = () => {
     const { auth } = useAuth();
-    console.log(auth);
     return (
         <>
             <header className='navbar'>
