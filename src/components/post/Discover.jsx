@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { Global } from '../../helpers/Global';
+import useAuth from '../../hooks/useAuth';
 
 export const Discover = () => {
   useEffect(() => {
@@ -7,10 +8,16 @@ export const Discover = () => {
   }, [])
 
   const [posts, setPosts] = useState([]);
+  const [more, setMore] = useState(true);
   const token = localStorage.getItem('token');
+  const { auth } = useAuth();
+  const userId = auth._id;
+  const [page, setPage] = useState(1);
   // Get all posts
-  const getPosts = async () => {
-    const request = await fetch(Global.url + 'post', {
+  const getPosts = async (page = 1) => {
+    // If there are posts already add the new ones
+    console.log('pagina: ' + page);
+    const request = await fetch(Global.url + 'post/' + page, {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',
@@ -18,17 +25,24 @@ export const Discover = () => {
       }
     });
     const response = await request.json();
-    console.log(response);
     if (response.status === 'Success') {
-      setPosts(response.posts);
+      if (posts.length > 0) {
+        let newPosts = await response.posts.docs;
+        newPosts = [...posts, ...newPosts];
+        setPosts(newPosts);
+      } else {
+        setPosts(response.posts.docs);
+      }
     }
+    
+    page <= response.posts.totalPages ? setMore(true) : setMore(false);
   }
   return (
     <div className='container'>
       <div className="posts-container">
         {posts.map(post => {
           return (
-            <div className="post">
+            <div className="post" key={post._id}>
               <img src={Global.url + 'post/postImage/' + post.image} className='post-img' alt="post-img" />
               <div className="post-contain">
                 <h3 className='post-title'>{post.title}</h3>
@@ -36,7 +50,6 @@ export const Discover = () => {
                 <div className='post-details'>
                   <a className="link" href='#'>View more</a>
                   <div className="post-author">
-                    {/* <img src="./src/assets/img/profile.png" width='40' alt="post-author" /> */}
                     {post.author.image == 'default.png' ?
                       <img className='post-author-image' src={Global.url + 'user/profileimage/default.jpg'} width='40' alt="post-author" />
                       :
@@ -49,6 +62,10 @@ export const Discover = () => {
             </div>
           )
         })}
+      </div>
+      <div className='btn-container'>
+        
+        <button className='btn btn-viewmore' onClick={() => getPosts(page + 1)}>Ver más</button>
       </div>
     </div>
   )

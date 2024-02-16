@@ -58,14 +58,11 @@
     font-size: 12px;
 }
 
-.post1 {
-    background: red;
+.btn-viewmore {
+    margin: 0 auto;
 }
 
-.post2 {
-    background: blue;
+.btn-container {
+    text-align: center;
 }
 
-.post3 {
-    background: yellow;
-}
