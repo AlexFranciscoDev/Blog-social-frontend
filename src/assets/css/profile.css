@@ -1,0 +1,68 @@
+/* Profile */
+.posts-profile-container {
+    padding: 0 3%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, minmax(200px, auto));
+    gap: 30px;
+}
+
+.profile-container {
+    display: grid;
+    grid-template-rows: auto auto;
+    grid-template-columns: 3fr 1fr;
+    grid-gap: 0px 20px;
+    grid-template-areas: 'posts sidebar';
+    max-width: 100%;
+}
+.profile-container .posts {
+    grid-row-start: 1;
+    grid-row-end: 3;
+    grid-column-start: 1;
+    grid-column-end: 4;
+    grid-area: posts;
+}
+
+.profile-container .sidebar {
+    grid-row-start: 1;
+    grid-row-end: 3;
+    grid-column-start: 2;
+    grid-column-end: 5;
+    grid-area: sidebar;
+}
+
+.sidebar .profile {
+    padding: 20px;
+    margin-bottom: 20px;
+    -webkit-box-shadow: 7px 6px 15px -3px rgba(0, 0, 0, 0.19);
+    -moz-box-shadow: 7px 6px 15px -3px rgba(0, 0, 0, 0.19);
+    box-shadow: 7px 6px 15px -3px rgba(0, 0, 0, 0.19);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.profile .username {
+    font-weight: 500;
+    font-size: 22px;
+}
+
+.profile .nick {
+    color: #cecece;
+}
+
+.profile .profile-img {
+    border-radius: 100%;
+    margin-bottom: 15px;
+}
+
+@media (max-width: 768px) {
+    .profile-container {
+        grid-template-areas:
+        'posts'
+        'sidebar';
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom';
 import { Global } from '../../helpers/Global';
 import useAuth from '../../hooks/useAuth';
 
@@ -34,8 +35,8 @@ export const Discover = () => {
         setPosts(response.posts.docs);
       }
     }
-    
-    page <= response.posts.totalPages ? setMore(true) : setMore(false);
+
+    page < response.posts.totalPages ? setMore(true) : setMore(false);
   }
   return (
     <div className='container'>
@@ -55,7 +56,8 @@ export const Discover = () => {
                       :
                       <img className='post-author-image' src={Global.url + 'user/profileimage/' + post.author.image} width='40' alt="post-author" />
                     }
-                    <span className='post-author-name'>@{post.author.nick}</span>
+                    <span className='post-author-name'><Link to={'/blog/user/' + post.author._id} className='link'>@{post.author.nick}</Link></span>
+
                   </div>
                 </div>
               </div>
@@ -64,8 +66,9 @@ export const Discover = () => {
         })}
       </div>
       <div className='btn-container'>
-        
-        <button className='btn btn-viewmore' onClick={() => getPosts(page + 1)}>Ver más</button>
+        {more &&
+          <button className='btn btn-viewmore' onClick={() => getPosts(page + 1)}>Ver más</button>
+        }
       </div>
     </div>
   )

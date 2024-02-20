@@ -2,7 +2,7 @@
     padding: 3%;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(3, minmax(200px, auto));
+    grid-template-rows: repeat(2, minmax(200px, auto));
     gap: 30px;
 }
 
@@ -64,5 +64,8 @@
 
 .btn-container {
     text-align: center;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
 }
 

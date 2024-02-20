@@ -1,6 +1,7 @@
 /* Imports */
 @import url("./header/index.css");
 @import url("./post.css");
+@import url("./profile.css");
 
 /* Fonts */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;800&display=swap');
@@ -23,6 +24,10 @@ body {
     width: 100%;
     margin: 0px;
     padding: 0px;
+}
+
+a {
+    text-decoration: none;
 }
 
 .link {
