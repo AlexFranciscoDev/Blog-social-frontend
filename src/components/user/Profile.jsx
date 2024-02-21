@@ -5,6 +5,8 @@ import { Global } from '../../helpers/Global';
 export const Profile = () => {
   const [user, setUser] = useState({});
   const [posts, setPosts] = useState([]);
+  const [page, setPage] = useState(1);
+  const [more, setMore] = useState(true);
   const params = useParams();
   const token = localStorage.getItem('token');
   useEffect(() => {
@@ -30,8 +32,8 @@ export const Profile = () => {
   }
 
   // Get posts of user
-  const getProfilePosts = async () => {
-    const request = await fetch(Global.url + 'post/user/' + params.id, {
+  const getProfilePosts = async (page = 1) => {
+    const request = await fetch(Global.url + 'post/user/' + params.id + '/' + page, {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',
@@ -39,9 +41,17 @@ export const Profile = () => {
       }
     });
     const data = await request.json();
+    console.log(data);
     if (data.status === 'Success') {
-      setPosts(data.posts);
+      if (posts.length > 0) {
+        let newPosts = await data.posts.docs;
+        newPosts = [...posts, ...newPosts];
+        setPosts(newPosts);
+        setPage(page);
+      }
+      setPosts([...posts, ...data.posts.docs]);
     }
+    page < data.posts.totalPages ? setMore(true) : setMore(false);
   }
 
   return (
@@ -63,6 +73,11 @@ export const Profile = () => {
             )
           })}
         </div>
+        <div className='btn-container'>
+        {more &&
+          <button className='btn btn-viewmore' onClick={() => getProfilePosts(page + 1)}>Ver más</button>
+        }
+      </div>
         <div className='sidebar'>
           <div className='profile'>
             {user.image !== 'default.png' ?

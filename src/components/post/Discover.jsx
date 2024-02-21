@@ -17,7 +17,6 @@ export const Discover = () => {
   // Get all posts
   const getPosts = async (page = 1) => {
     // If there are posts already add the new ones
-    console.log('pagina: ' + page);
     const request = await fetch(Global.url + 'post/' + page, {
       method: 'GET',
       headers: {
@@ -31,6 +30,7 @@ export const Discover = () => {
         let newPosts = await response.posts.docs;
         newPosts = [...posts, ...newPosts];
         setPosts(newPosts);
+        setPage(page);
       } else {
         setPosts(response.posts.docs);
       }

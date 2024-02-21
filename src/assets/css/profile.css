@@ -2,7 +2,7 @@
 .posts-profile-container {
     padding: 0 3%;
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
     grid-template-rows: repeat(2, minmax(200px, auto));
     gap: 30px;
 }
