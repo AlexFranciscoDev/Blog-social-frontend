@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom';
 import { Global } from '../../helpers/Global';
 import useAuth from '../../hooks/useAuth';
+// Import time ago
+import ReactTimeAgo from 'react-time-ago';
 
 export const Discover = () => {
   useEffect(() => {
@@ -48,16 +50,17 @@ export const Discover = () => {
               <div className="post-contain">
                 <h3 className='post-title'>{post.title}</h3>
                 <p className='post-content'>{post.content}</p>
+
                 <div className='post-details'>
                   <a className="link" href='#'>View more</a>
                   <div className="post-author">
+                    <span className='post-created-at'><ReactTimeAgo date={post.created_at} locale='en-EN' /></span>
                     {post.author.image == 'default.png' ?
                       <img className='post-author-image' src={Global.url + 'user/profileimage/default.jpg'} width='40' alt="post-author" />
                       :
                       <img className='post-author-image' src={Global.url + 'user/profileimage/' + post.author.image} width='40' alt="post-author" />
                     }
                     <span className='post-author-name'><Link to={'/blog/user/' + post.author._id} className='link'>@{post.author.nick}</Link></span>
-
                   </div>
                 </div>
               </div>

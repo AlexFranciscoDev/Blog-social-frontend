@@ -58,6 +58,11 @@
     margin-bottom: 15px;
 }
 
+.post-created-at {
+    font-size: 13px;
+    color: #CECECE;
+}
+
 @media (max-width: 768px) {
     .profile-container {
         grid-template-areas:

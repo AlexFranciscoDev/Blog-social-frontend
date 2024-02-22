@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Global } from '../../helpers/Global';
+// Import time ago
+import ReactTimeAgo from 'react-time-ago';
 
 export const Profile = () => {
   const [user, setUser] = useState({});
@@ -67,6 +69,7 @@ export const Profile = () => {
                   <p className='post-content'>{post.content}</p>
                   <div className='post-details'>
                     <a className="link" href='#'>View more</a>
+                    <span className='post-created-at'><ReactTimeAgo date={post.created_at} locale='en-EN'  /></span>
                   </div>
                 </div>
               </div>
