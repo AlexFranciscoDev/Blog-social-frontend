@@ -3,23 +3,33 @@ import { useParams, Link } from 'react-router-dom';
 import { Global } from '../../helpers/Global';
 // Import time ago
 import ReactTimeAgo from 'react-time-ago';
+import useAuth from '../../hooks/useAuth';
+import useProfile from '../../hooks/useProfile';
 
 export const Profile = () => {
+  const { auth } = useAuth();
   const [user, setUser] = useState({});
   const [posts, setPosts] = useState([]);
   const [page, setPage] = useState(1);
   const [more, setMore] = useState(true);
   const params = useParams();
   const token = localStorage.getItem('token');
+  const profile = useProfile(params.id);
+  console.log('profile');
+  console.log(profile);
   useEffect(() => {
     getProfileData();
     getProfilePosts();
   }, [])
   useEffect(() => {
     getProfileData();
+    getProfilePosts();
   }, [params])
   // Get user info
   const getProfileData = async () => {
+    if (auth._id === params.id) {
+      posts.length = 0;
+    }
     const request = await fetch(Global.url + 'user/profile/' + params.id, {
       method: 'GET',
       headers: {
@@ -43,9 +53,9 @@ export const Profile = () => {
       }
     });
     const data = await request.json();
-    console.log(data);
     if (data.status === 'Success') {
-      if (posts.length > 0) {
+
+      if (posts.length >= 1) {
         let newPosts = await data.posts.docs;
         newPosts = [...posts, ...newPosts];
         setPosts(newPosts);
@@ -68,8 +78,11 @@ export const Profile = () => {
                   <h3 className='post-title'>{post.title}</h3>
                   <p className='post-content'>{post.content}</p>
                   <div className='post-details'>
-                    <a className="link" href='#'>View more</a>
-                    <span className='post-created-at'><ReactTimeAgo date={post.created_at} locale='en-EN'  /></span>
+                    <div className='post-links'>
+                      <a className="link" href='#'>View more</a>
+                      <a className="link" href='#'>Edit post</a>
+                    </div>
+                    <span className='post-created-at'><ReactTimeAgo date={new Date(post.created_at)} locale='en-EN' /></span>
                   </div>
                 </div>
               </div>
@@ -77,10 +90,10 @@ export const Profile = () => {
           })}
         </div>
         <div className='btn-container'>
-        {more &&
-          <button className='btn btn-viewmore' onClick={() => getProfilePosts(page + 1)}>Ver más</button>
-        }
-      </div>
+          {more &&
+            <button className='btn btn-viewmore' onClick={() => getProfilePosts(page + 1)}>Ver más</button>
+          }
+        </div>
         <div className='sidebar'>
           <div className='profile'>
             {user.image !== 'default.png' ?
@@ -90,10 +103,12 @@ export const Profile = () => {
             <h3 className='username'>{user.name} {user.surname}</h3>
             <p className='nick'>@{user.nick}</p>
           </div>
-          <div className='btn-container'>
-            <Link to='/'><button className='btn'>Edit profile</button></Link>
-            <Link to='/'><button className='btn'>Delete profile</button></Link>
-          </div>
+          {auth._id == user._id &&
+            <div className='btn-container'>
+              <Link to={'/blog/edit-user/' + auth._id}><button className='btn'>Edit profile</button></Link>
+              <Link to='/'><button className='btn btn-danger'>Delete profile</button></Link>
+            </div>
+          }
         </div>
       </div>
     </div>

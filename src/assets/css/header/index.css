@@ -45,6 +45,10 @@
     transition: all 300ms ease-in-out;
 }
 
+.btn-danger {
+    background: rgb(243, 72, 72)
+}
+
 
 .btn:hover {
     transform: translateY(-10px);
