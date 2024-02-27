@@ -90,6 +90,9 @@
     grid-area: sidebar;
 }
 
+.editprofile-container .profile .nick {
+    margin-bottom: 15px;
+} 
 /* 
 .profile-container {
     display: grid;

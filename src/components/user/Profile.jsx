@@ -8,40 +8,24 @@ import useProfile from '../../hooks/useProfile';
 
 export const Profile = () => {
   const { auth } = useAuth();
-  const [user, setUser] = useState({});
+  // const [user, setUser] = useState({});
   const [posts, setPosts] = useState([]);
   const [page, setPage] = useState(1);
   const [more, setMore] = useState(true);
   const params = useParams();
   const token = localStorage.getItem('token');
-  const profile = useProfile(params.id);
-  console.log('profile');
-  console.log(profile);
+  const { user, getProfileData } = useProfile(params.id); // Calling useProfile hook
+  // First useEffect when component is loaded
   useEffect(() => {
     getProfileData();
     getProfilePosts();
   }, [])
+  // Second useEffect, in case we change to another profile
   useEffect(() => {
-    getProfileData();
+    posts.length = 0;
     getProfilePosts();
+    getProfileData();
   }, [params])
-  // Get user info
-  const getProfileData = async () => {
-    if (auth._id === params.id) {
-      posts.length = 0;
-    }
-    const request = await fetch(Global.url + 'user/profile/' + params.id, {
-      method: 'GET',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': token
-      }
-    });
-    const data = await request.json();
-    if (data.status === 'Success') {
-      setUser(data.user);
-    }
-  }
 
   // Get posts of user
   const getProfilePosts = async (page = 1) => {
@@ -80,7 +64,9 @@ export const Profile = () => {
                   <div className='post-details'>
                     <div className='post-links'>
                       <a className="link" href='#'>View more</a>
+                      {auth._id === user._id &&
                       <a className="link" href='#'>Edit post</a>
+                      }
                     </div>
                     <span className='post-created-at'><ReactTimeAgo date={new Date(post.created_at)} locale='en-EN' /></span>
                   </div>
@@ -106,7 +92,6 @@ export const Profile = () => {
           {auth._id == user._id &&
             <div className='btn-container'>
               <Link to={'/blog/edit-user/' + auth._id}><button className='btn'>Edit profile</button></Link>
-              <Link to='/'><button className='btn btn-danger'>Delete profile</button></Link>
             </div>
           }
         </div>

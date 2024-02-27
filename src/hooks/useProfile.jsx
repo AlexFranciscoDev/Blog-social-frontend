@@ -10,9 +10,6 @@ const useProfile = (idUser) => {
     const [user, setUser] = useState({});
     const token = localStorage.getItem('token');
     const getProfileData = async () => {
-        if (auth._id === idUser) {
-            posts.length = 0;
-        }
         const request = await fetch(Global.url + 'user/profile/' + idUser, {
             method: 'GET',
             headers: {
@@ -25,7 +22,7 @@ const useProfile = (idUser) => {
             setUser(data.user);
         }
     }
-    return user;
+    return {user, getProfileData };
 }
 
 
