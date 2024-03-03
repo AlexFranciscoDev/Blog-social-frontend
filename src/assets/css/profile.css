@@ -102,3 +102,12 @@
     grid-template-areas: 'posts sidebar';
     max-width: 100%;
 }*/
+
+.form-container {
+    padding: 20px;
+    margin-bottom: 20px;
+    -webkit-box-shadow: 7px 6px 15px -3px rgba(0, 0, 0, 0.19);
+    -moz-box-shadow: 7px 6px 15px -3px rgba(0, 0, 0, 0.19);
+    box-shadow: 7px 6px 15px -3px rgba(0, 0, 0, 0.19);
+    border-radius: 10px;
+}

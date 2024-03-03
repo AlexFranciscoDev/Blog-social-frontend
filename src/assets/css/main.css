@@ -127,3 +127,8 @@ label {
 .alert-danger {
     background: red;
 }
+
+.btn-justify {
+    display: block;
+    width: 100%;
+}

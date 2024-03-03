@@ -20,9 +20,9 @@ export const Nav = () => {
                             <li>
                                 <NavLink to={'/blog/user/' + auth._id}>
                                     {auth.image != 'default.png' ?
-                                        <img className='profileImage' width='50' src={Global.url + 'user/profileimage/' + auth.image} alt="profile-img" />
+                                        <img className='profileImage' width='45' height='45' src={Global.url + 'user/profileimage/' + auth.image} alt="profile-img" />
                                         :
-                                        <img className='profileImage' width='50' src={Global.url + 'user/profileimage/default.jpg'} alt="profile-img" />
+                                        <img className='profileImage' width='45' height='45' src={Global.url + 'user/profileimage/default.jpg'} alt="profile-img" />
                                     }
                                 </NavLink>
                             </li>
