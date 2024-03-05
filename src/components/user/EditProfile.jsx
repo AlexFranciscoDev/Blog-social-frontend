@@ -23,14 +23,13 @@ const validationSchema = Yup.object().shape({
         .max(30, 'Nick is too long')
         .required('Field is required'),
     email: Yup.string()
-        .email('Must be a valid email'),
-    password: Yup.string()
-        .min(3, 'Password is too short')
+        .email('Must be a valid email')
 })
 
 export const EditProfile = () => {
     const params = useParams();
     const [profile, setProfile] = useState({});
+    const [profileUpdated, setProfileUpdated] = useState(false);
     const [isOpen, setIsOpen] = useState(false);
     const [loading, setLoading] = useState(false);
     const { auth } = useAuth();
@@ -38,12 +37,10 @@ export const EditProfile = () => {
 
     const formik = useFormik({
         initialValues: {},
-        validationSchema,
         onSubmit: async (values) => {
-            saveUser(values);
+            changeProfileData(values);
         }
     })
-
 
     useEffect(() => {
         getProfileData();
@@ -74,10 +71,29 @@ export const EditProfile = () => {
         }, 2000)
     }
 
+    /**
+     * changeProfileData
+     */
+    const changeProfileData = async (user) => {
+        console.log('changing data');
+        console.log(JSON.stringify(user));
+        const request = await fetch(Global.url + 'user/editProfile', {
+            method: 'PUT',
+            body: JSON.stringify(user),
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': localStorage.getItem('token')
+            }
+        })
+        const data = await request.json();
+        if (data.status === 'Success') {
+            setProfileUpdated('Updated');
+        } else {
+            setProfileUpdated('Error');
+        }
+    }
+
     return (
-        // <div class="loadingio-spinner-rolling-9o7iyipvbda"><div class="ldio-2jbs1tgnxnc">
-        //                     <div></div>
-        //                 </div></div>
         <>
             {loading ?
                 <div className="loadingio-spinner-rolling-9o7iyipvbda"><div className="ldio-2jbs1tgnxnc">
@@ -88,23 +104,68 @@ export const EditProfile = () => {
                     <div className="editprofile-container">
                         <div className="edit-forms">
                             <div className='form-container'>
-                                <form action="">
+                                <h3 className='title'>Change user data</h3>
+                                <form onSubmit={formik.handleSubmit}>
+                                    {profileUpdated == 'Updated' && <span className='alert alert-success'>User updated succesfully</span>}
+                                    {profileUpdated == 'Error' && <span className='alert alert-danger'>User not updated</span>}
                                     <div className='form-row'>
                                         <div className='form-group'>
                                             <label htmlFor="name">Name</label>  <br />
-                                            <input type="text" name="name" id="name" onChange={formik.handleChange} />
+                                            <input type="text" name="name" id="name" onChange={formik.handleChange} defaultValue={user.name}/>
                                             <span className='message-error'>
                                                 {/* {formik.errors.name && formik.touched.name ? formik.errors.name : ''} */}
                                             </span>
                                         </div>
                                         <div className='form-group'>
                                             <label htmlFor="surname">Surname</label> <br />
-                                            <input type="text" name="surname" id="surname" onChange={formik.handleChange} />
+                                            <input type="text" name="surname" id="surname" onChange={formik.handleChange} defaultValue={user.surname}/>
                                             <span className='message-error'>
                                                 {/* {formik.errors.surname && formik.touched.surname ? formik.errors.surname : ''} */}
                                             </span>
                                         </div>
                                     </div>
+                                    <div className='form-row'>
+                                        <div className='form-group'>
+                                            <label htmlFor="nick">Nick</label>  <br />
+                                            <input type="text" name="nick" id="nick" onChange={formik.handleChange} defaultValue={user.nick}/>
+                                            <span className='message-error'>
+                                                {formik.errors.nick && formik.touched.nick ? formik.errors.nick : ''}
+                                            </span>
+                                        </div>
+                                        <div className='form-group'>
+                                            <label htmlFor="email">Email</label> <br />
+                                            <input type="email" name="email" id="email" onChange={formik.handleChange} defaultValue={user.email}/>
+                                            <span className='message-error'>
+                                                {formik.errors.email && formik.touched.email ? formik.errors.email : ''}
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <input type="submit" className='btn' value="Edit profile" />
+                                </form>
+                            </div>
+                            <div className='form-container'>
+                                <h3 className='title'>Change password</h3>
+                                <form onSubmit={formik.handleSubmit}>
+                                    {profileUpdated == 'Updated' && <span className='alert alert-success'>User updated succesfully</span>}
+                                    {profileUpdated == 'Error' && <span className='alert alert-danger'>User not updated</span>}
+                                    <div className='form-row'>
+                                        <div className='form-group'>
+                                            <label htmlFor="name">Name</label>  <br />
+                                            <input type="text" name="name" id="name" onChange={formik.handleChange} defaultValue={user.name}/>
+                                            <span className='message-error'>
+                                                {/* {formik.errors.name && formik.touched.name ? formik.errors.name : ''} */}
+                                            </span>
+                                        </div>
+                                        <div className='form-group'>
+                                            <label htmlFor="surname">Surname</label> <br />
+                                            <input type="text" name="surname" id="surname" onChange={formik.handleChange} defaultValue={user.surname}/>
+                                            <span className='message-error'>
+                                                {/* {formik.errors.surname && formik.touched.surname ? formik.errors.surname : ''} */}
+                                            </span>
+                                        </div>
+                                    </div>
+                                    
+                                    <input type="submit" className='btn' value="Edit profile" />
                                 </form>
                             </div>
                         </div>

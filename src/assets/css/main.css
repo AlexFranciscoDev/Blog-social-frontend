@@ -64,6 +64,12 @@ a {
     width: 60%;
 }
 
+.title {
+    font-size: 40px;
+    font-weight: 300;
+    color: var(--main-color);
+}
+
 .header-login {
     font-family: var(--typography);
     font-size: 30px;

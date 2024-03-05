@@ -38,8 +38,6 @@ export const Signup = () => {
   })
 
   const saveUser = async (user) => {
-    console.log('new user');
-    console.log(newUser);
     const request = await fetch(Global.url + 'user/signup', {
       method: 'POST',
       body: JSON.stringify(user),
