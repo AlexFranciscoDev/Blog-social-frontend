@@ -30,6 +30,8 @@ export const EditProfile = () => {
     const params = useParams();
     const [profile, setProfile] = useState({});
     const [profileUpdated, setProfileUpdated] = useState(false);
+    const [passwordStatus, setPasswordStatus] = useState('');
+    const [passwordMessage, setPasswordMessage] = useState('');
     const [isOpen, setIsOpen] = useState(false);
     const [loading, setLoading] = useState(false);
     const { auth } = useAuth();
@@ -93,6 +95,36 @@ export const EditProfile = () => {
         }
     }
 
+    /**
+     * changePassword
+     */
+    const changePassword = async (e) => {
+        e.preventDefault();
+        let target = e.target;
+        let passwordsValues = {
+            password: target.password.value,
+            confirmPassword: target.confirmPassword.value
+        };
+        console.log(passwordsValues);
+        console.log(JSON.stringify(passwordsValues));
+        const request = await fetch(Global.url + 'user/changePassword', {
+            method: 'PUT',
+            body: JSON.stringify(passwordsValues),
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': localStorage.getItem('token')
+            }
+        });
+        const response = await request.json();
+        console.log(response);
+        if (response.status === 'Error') {
+            setPasswordStatus('Error');
+            setPasswordMessage(response.message);
+        } else {
+            setPasswordStatus('Updated');
+        }
+    }
+
     return (
         <>
             {loading ?
@@ -111,14 +143,14 @@ export const EditProfile = () => {
                                     <div className='form-row'>
                                         <div className='form-group'>
                                             <label htmlFor="name">Name</label>  <br />
-                                            <input type="text" name="name" id="name" onChange={formik.handleChange} defaultValue={user.name}/>
+                                            <input type="text" name="name" id="name" onChange={formik.handleChange} defaultValue={user.name} />
                                             <span className='message-error'>
                                                 {/* {formik.errors.name && formik.touched.name ? formik.errors.name : ''} */}
                                             </span>
                                         </div>
                                         <div className='form-group'>
                                             <label htmlFor="surname">Surname</label> <br />
-                                            <input type="text" name="surname" id="surname" onChange={formik.handleChange} defaultValue={user.surname}/>
+                                            <input type="text" name="surname" id="surname" onChange={formik.handleChange} defaultValue={user.surname} />
                                             <span className='message-error'>
                                                 {/* {formik.errors.surname && formik.touched.surname ? formik.errors.surname : ''} */}
                                             </span>
@@ -127,14 +159,14 @@ export const EditProfile = () => {
                                     <div className='form-row'>
                                         <div className='form-group'>
                                             <label htmlFor="nick">Nick</label>  <br />
-                                            <input type="text" name="nick" id="nick" onChange={formik.handleChange} defaultValue={user.nick}/>
+                                            <input type="text" name="nick" id="nick" onChange={formik.handleChange} defaultValue={user.nick} />
                                             <span className='message-error'>
                                                 {formik.errors.nick && formik.touched.nick ? formik.errors.nick : ''}
                                             </span>
                                         </div>
                                         <div className='form-group'>
                                             <label htmlFor="email">Email</label> <br />
-                                            <input type="email" name="email" id="email" onChange={formik.handleChange} defaultValue={user.email}/>
+                                            <input type="email" name="email" id="email" onChange={formik.handleChange} defaultValue={user.email} />
                                             <span className='message-error'>
                                                 {formik.errors.email && formik.touched.email ? formik.errors.email : ''}
                                             </span>
@@ -145,27 +177,27 @@ export const EditProfile = () => {
                             </div>
                             <div className='form-container'>
                                 <h3 className='title'>Change password</h3>
-                                <form onSubmit={formik.handleSubmit}>
-                                    {profileUpdated == 'Updated' && <span className='alert alert-success'>User updated succesfully</span>}
-                                    {profileUpdated == 'Error' && <span className='alert alert-danger'>User not updated</span>}
+                                <form onSubmit={changePassword}>
+                                    {passwordStatus == 'Updated' && <span className='alert alert-success'>Password changed succesfully</span>}
+                                    {passwordStatus == 'Error' && <span className='alert alert-danger'>{passwordMessage}</span>}
                                     <div className='form-row'>
                                         <div className='form-group'>
-                                            <label htmlFor="name">Name</label>  <br />
-                                            <input type="text" name="name" id="name" onChange={formik.handleChange} defaultValue={user.name}/>
+                                            <label htmlFor="password">Password</label>  <br />
+                                            <input type="password" name="password" id="password" />
                                             <span className='message-error'>
                                                 {/* {formik.errors.name && formik.touched.name ? formik.errors.name : ''} */}
                                             </span>
                                         </div>
                                         <div className='form-group'>
-                                            <label htmlFor="surname">Surname</label> <br />
-                                            <input type="text" name="surname" id="surname" onChange={formik.handleChange} defaultValue={user.surname}/>
+                                            <label htmlFor="confirmPassword">Confirm password</label> <br />
+                                            <input type="password" name="confirmPassword" id="confirmPassword" />
                                             <span className='message-error'>
                                                 {/* {formik.errors.surname && formik.touched.surname ? formik.errors.surname : ''} */}
                                             </span>
                                         </div>
                                     </div>
-                                    
-                                    <input type="submit" className='btn' value="Edit profile" />
+
+                                    <input type="submit" className='btn' value="Change password" />
                                 </form>
                             </div>
                         </div>
