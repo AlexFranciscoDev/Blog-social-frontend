@@ -63,9 +63,9 @@ export const Profile = () => {
                   <p className='post-content'>{post.content}</p>
                   <div className='post-details'>
                     <div className='post-links'>
-                      <a className="link" href='#'>View more</a>
+                      <Link className="link" to={'/blog/post/' + post._id}>View more</Link>
                       {auth._id === user._id &&
-                      <a className="link" href='#'>Edit post</a>
+                      <Link className="link" to={'/blog/edit/' + post._id}>Edit post</Link>
                       }
                     </div>
                     <span className='post-created-at'><ReactTimeAgo date={new Date(post.created_at)} locale='en-EN' /></span>

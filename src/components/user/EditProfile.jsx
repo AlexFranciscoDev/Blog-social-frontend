@@ -32,6 +32,7 @@ export const EditProfile = () => {
     const [profileUpdated, setProfileUpdated] = useState(false);
     const [passwordStatus, setPasswordStatus] = useState('');
     const [passwordMessage, setPasswordMessage] = useState('');
+    const [profileImageMessage, setProfileImageMessage] = useState('');
     const [isOpen, setIsOpen] = useState(false);
     const [loading, setLoading] = useState(false);
     const { auth } = useAuth();
@@ -53,10 +54,13 @@ export const EditProfile = () => {
      */
     const changeProfilePicture = async (e) => {
         e.preventDefault();
-        console.log('changing profile picture');
         const imageInput = document.querySelector('#featuredImage');
         console.log(imageInput);
         const formData = new FormData();
+        if (!imageInput.files[0]) {
+            setProfileImageMessage('Error');
+            return;
+        }
         formData.append('featuredImage', imageInput.files[0]);
         const request = await fetch(Global.url + 'user/upload', {
             method: 'POST',
@@ -66,6 +70,9 @@ export const EditProfile = () => {
             }
         })
         const data = await request.json();
+        if (data.status === 'Success') {
+            setProfileImageMessage('Image updated');
+        }
         setLoading(true);
         setTimeout(() => {
             window.location.reload();
@@ -209,7 +216,9 @@ export const EditProfile = () => {
                                     <img className='profile-img' id='profile-img' width='90' src={Global.url + 'user/profileimage/default.jpg'} alt="user-img" />}
                                 <h3 className='username'>{user.name} {user.surname}</h3>
                                 <p className='nick'>@{user.nick}</p>
-                                <form action="" onSubmit={changeProfilePicture}>
+                                <form onSubmit={changeProfilePicture}>
+                                    {profileImageMessage == 'Image updated' && <span className='alert alert-success'>Image changed succesfully</span>}
+                                    {profileImageMessage == 'Error' && <span className='alert alert-danger'>An error occurred</span>}
                                     <label htmlFor="featuredImage">
                                         Change profile picture:
                                         <input type="file" name="featuredImage" id="featuredImage" />

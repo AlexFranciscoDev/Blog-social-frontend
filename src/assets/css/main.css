@@ -70,6 +70,11 @@ a {
     color: var(--main-color);
 }
 
+.subtitle {
+    font-size: 30px;
+    font-weight: 300;
+}
+
 .header-login {
     font-family: var(--typography);
     font-size: 30px;
@@ -97,7 +102,7 @@ a {
     width: 100%;
 }
 
-input {
+input, textarea {
     width: 100%;
     display: block;
     padding: 15px 5px;
@@ -105,6 +110,16 @@ input {
     margin-bottom: 7px;
     border-radius: 10px;
     border: 1px solid var(--gray);
+}
+
+input[type="file"] {
+    background: white;
+}
+
+input:focus-visible,
+textarea:focus-visible {
+    border: 1px solid var(--main-color);
+    outline: none;
 }
 
 label {

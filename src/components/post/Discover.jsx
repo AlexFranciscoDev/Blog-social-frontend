@@ -52,7 +52,7 @@ export const Discover = () => {
                 <p className='post-content'>{post.content}</p>
 
                 <div className='post-details'>
-                  <a className="link" href='#'>View more</a>
+                  <Link className="link" to={'/blog/post/' + post._id}>View more</Link>
                   <div className="post-author">
                     <span className='post-created-at'><ReactTimeAgo date={new Date(post.created_at)} locale='en-EN' /></span>
                     {post.author.image == 'default.png' ?

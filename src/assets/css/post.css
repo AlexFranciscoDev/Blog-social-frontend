@@ -74,3 +74,53 @@
     gap: 15px;
 }
 
+/* Individual post */
+.singlepost-container {
+    display: grid;
+    grid-template-rows: auto auto;
+    grid-template-columns: 3fr 1fr;
+    grid-gap: 0px 20px;
+    grid-template-areas: 'post sidebar';
+    max-width: 100%;
+}
+
+.singlepost-container .post-container {
+    grid-row-start: 1;
+    grid-row-end: 3;
+    grid-column-start: 1;
+    grid-column-end: 4;
+    grid-area: post;
+}
+
+.singlepost-container .sidebar {
+    grid-row-start: 1;
+    grid-row-end: 3;
+    grid-column-start: 2;
+    grid-column-end: 5;
+    grid-area: sidebar;
+}
+
+.postImage {
+    width: 100%;
+    border-radius: 20px;
+    height: 40%;
+    object-fit: cover;
+}
+
+/* Edit Post */
+.btn-editpostimage {
+    position: relative;
+    margin-top: -75px;
+    margin-right: 23px;
+    z-index: 10;
+    float: right;
+    clear: both;
+}
+
+.changePostImg {
+    width: 30%;
+    float: right;
+    position: relative;
+    margin-top: -140px;
+    margin-right: 30px;
+}

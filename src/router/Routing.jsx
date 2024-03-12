@@ -12,6 +12,8 @@ import { Profile } from '../components/user/Profile';
 import { Logout } from '../components/user/Logout';
 import { New } from '../components/post/New';
 import { EditProfile } from '../components/user/EditProfile';
+import { Edit } from '../components/post/Edit';
+import { Post } from '../components/post/Post';
 
 export const Routing = () => {
   return (
@@ -27,6 +29,8 @@ export const Routing = () => {
               <Route index element={<Discover/>}></Route>
               <Route path='discover' element={<Discover/>}></Route>
               <Route path='new' element={<New/>}></Route>
+              <Route path='edit/:id' element={<Edit/>}></Route>
+              <Route path='post/:id' element={<Post/>}></Route>
               <Route path='posts/:id' element={<Posts/>}></Route>
               <Route path='user/:id' element={<Profile/>}></Route>
               <Route path='edit-user/:id' element={<EditProfile/>}></Route>

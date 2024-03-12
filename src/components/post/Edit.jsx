@@ -1,0 +1,120 @@
+import React, { useEffect, useState } from 'react';
+import { useParams, Link } from 'react-router-dom';
+import useProfile from '../../hooks/useProfile';
+import { Global } from '../../helpers/Global';
+import useAuth from '../../hooks/useAuth';
+import ReactTimeAgo from 'react-time-ago';
+
+export const Edit = () => {
+    const params = useParams();
+    const [author, setAuthor] = useState({});
+    const [post, setPost] = useState({});
+    const [postEdited, setPostEdited] = useState('');
+    const [createdAt, setCreatedAt] = useState('');
+    const [profileImageMessage, setProfileImageMessage] = useState('');
+    useEffect(() => {
+        getPost();
+    }, [])
+
+    /**
+     * getPost
+     * get data info
+     */
+    const getPost = async () => {
+        const request = await fetch(Global.url + 'post/singlePost/' + params.id, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': localStorage.getItem('token')
+            }
+        });
+        const response = await request.json();
+        if (response.status === 'Success') {
+            setPost(response.post);
+            setAuthor(response.post.author);
+            setCreatedAt(response.post.created_at);
+        }
+    }
+
+    /**
+     * editPost
+     * Change post data
+     */
+    const editPost = async (e) => {
+        e.preventDefault();
+        let target = e.target;
+        let post = {
+            title: target.title.value,
+            content: target.content.value
+        }
+        const request = await fetch(Global.url + 'post/edit/' + params.id, {
+            method: 'PUT',
+            body: JSON.stringify(post),
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': localStorage.getItem('token')
+            }
+        })
+        const data = await request.json();
+        data.status === 'Success' ? setPostEdited('Updated') : setPostEdited('Error');
+    }
+
+    /**
+     * changePostPicture
+     * Change post picture
+     */
+    const changePostPicture = async (e) => {
+        e.preventDefault();
+        const imageInput = document.querySelector('#featuredImage');
+        const formData = new FormData();
+    }
+
+
+    return (
+        <>
+            <div className='container'>
+                <div className='singlepost-container'>
+                    <div className='post-container'>
+                        <img className='postImage' src={Global.url + 'post/postImage/' + post.image} alt="post-img" />
+                        <form className='changePostImg' onSubmit={changePostPicture}>
+                            <label htmlFor="featuredImage">
+                                <input type="file" name="featuredImage" id="featuredImage" />
+                            </label>
+                            <input type="submit" className='btn' value="Change image" />
+                        </form>
+                        <h3 className='title'>Edit post</h3>
+                        <form onSubmit={editPost}>
+                            {postEdited == 'Updated' && <span className='alert alert-success'>Post updated succesfully</span>}
+                            {postEdited == 'Error' && <span className='alert alert-danger'>Post not updated</span>}
+                            <div className='form-row'>
+                                <div className='form-group'>
+                                    <label htmlFor="title">Title:</label>  <br />
+                                    <input type="text" name="title" id="title" defaultValue={post.title} />
+                                </div>
+                            </div>
+                            <div className="form-row">
+                                <div className='form-group'>
+                                    <label htmlFor="content">Content:</label>  <br />
+                                    <textarea type="text" name="content" id="content" rows='10' defaultValue={post.content}></textarea>
+                                </div>
+                            </div>
+                            <input type="submit" className='btn' value="Save changes" />
+                        </form>
+                    </div>
+
+                    <div className='sidebar'>
+                        <div className='profile'>
+                            {author.image !== 'default.png' ?
+                                <img className='profile-img' width='90' src={Global.url + 'user/profileimage/' + author.image} alt="user-img" />
+                                :
+                                <img className='profile-img' width='90' src={Global.url + 'user/profileimage/default.jpg'} alt="user-img" />}
+                            <h3 className='username'>{author.name} {author.surname}</h3>
+                            <p className='nick'>@{author.nick}</p>
+                        </div>
+                        <Link to={'/blog/post/' + params.id} ><button className='btn btn-justify'>View post</button></Link>
+                    </div>
+                </div>
+            </div>
+        </>
+    )
+}
