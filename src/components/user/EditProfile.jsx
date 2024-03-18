@@ -55,7 +55,6 @@ export const EditProfile = () => {
     const changeProfilePicture = async (e) => {
         e.preventDefault();
         const imageInput = document.querySelector('#featuredImage');
-        console.log(imageInput);
         const formData = new FormData();
         if (!imageInput.files[0]) {
             setProfileImageMessage('Error');
