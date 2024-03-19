@@ -1,7 +1,8 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Global } from '../../helpers/Global';
 
 export const New = () => {
+  const [ postSaved, setPostSaved ] = useState('');
   const newPost = async (e) => {
     e.preventDefault();
     const { title, content, featuredImage } = e.target;
@@ -27,12 +28,15 @@ export const New = () => {
       }
     })
     const data = await request.json();
+    data.status === 'Success' ? setPostSaved('Saved') : setPostSaved('Error');
   }
   return (
     <>
       <div className='container'>
         <div className='create-post-container'>
           <div className="form-container">
+            {postSaved == 'Saved' && <span className='alert alert-success'>Post saved succesfully</span>}
+            {postSaved == 'Error' && <span className='alert alert-danger'>Post not saved</span>}
             <form onSubmit={newPost}>
               <div className='form-row'>
                 <div className='form-group'>
@@ -54,7 +58,7 @@ export const New = () => {
                   </label>
                 </div>
               </div>
-              <input type="submit" className='btn' value="Change picture" />
+              <input type="submit" className='btn' value="Create post" />
             </form>
           </div>
         </div>

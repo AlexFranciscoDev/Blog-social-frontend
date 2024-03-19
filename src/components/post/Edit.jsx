@@ -4,6 +4,7 @@ import useProfile from '../../hooks/useProfile';
 import { Global } from '../../helpers/Global';
 import useAuth from '../../hooks/useAuth';
 import ReactTimeAgo from 'react-time-ago';
+import { ModalPost } from './ModalPost';
 
 export const Edit = () => {
     const params = useParams();
@@ -13,6 +14,7 @@ export const Edit = () => {
     const [createdAt, setCreatedAt] = useState('');
     const [postImageMessage, setPostImageMessage] = useState('');
     const [loading, setLoading] = useState(false);
+    const [isOpen, setIsOpen] = useState(false);
     useEffect(() => {
         getPost();
     }, [])
@@ -142,6 +144,8 @@ export const Edit = () => {
                                 <p className='nick'>@{author.nick}</p>
                             </div>
                             <Link to={'/blog/post/' + params.id} ><button className='btn btn-justify'>View post</button></Link>
+                            <button className='btn btn-justify' onClick={() => setIsOpen(true)}>Delete post</button>
+                            {isOpen && <ModalPost setIsOpen={setIsOpen} />}
                         </div>
                     </div>
                 </div>
