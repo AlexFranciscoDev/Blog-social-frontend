@@ -5,6 +5,7 @@ import { Global } from '../../helpers/Global';
 import ReactTimeAgo from 'react-time-ago';
 import useAuth from '../../hooks/useAuth';
 import useProfile from '../../hooks/useProfile';
+import { ModalPost } from '../post/ModalPost';
 
 export const Profile = () => {
   const { auth } = useAuth();
@@ -14,6 +15,7 @@ export const Profile = () => {
   const [more, setMore] = useState(true);
   const params = useParams();
   const token = localStorage.getItem('token');
+  const [isOpen, setIsOpen] = useState(false);
   const { user, getProfileData } = useProfile(params.id); // Calling useProfile hook
   // First useEffect when component is loaded
   useEffect(() => {
@@ -67,6 +69,8 @@ export const Profile = () => {
                       {auth._id === user._id &&
                       <Link className="link" to={'/blog/edit/' + post._id}>Edit post</Link>
                       }
+                      <a onClick={() => setIsOpen(true)} className='link-danger'>Delete post</a>
+                      {isOpen && <ModalPost setIsOpen={setIsOpen} postId={post._id}/>}
                     </div>
                     <span className='post-created-at'><ReactTimeAgo date={new Date(post.created_at)} locale='en-EN' /></span>
                   </div>

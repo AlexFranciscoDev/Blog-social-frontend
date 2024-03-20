@@ -3,24 +3,28 @@ import { RiCloseLine } from 'react-icons/ri';
 import '../../assets/css/modal.css';
 import { Global } from '../../helpers/Global';
 import useAuth from '../../hooks/useAuth';
+import { useParams, useNavigate } from 'react-router-dom';
 
-export const ModalPost = ({ setIsOpen }) => {
+export const ModalPost = ({ setIsOpen, postId }) => {
     const { auth } = useAuth();
+    const params = useParams();
+    const navigate = useNavigate();
     const deletePost = async () => {
         console.log('deleting post');
-        // const request = await fetch(Global.url + 'user/deleteUser', {
-        //     method: 'DELETE',
-        //     headers: {
-        //         'Content-Type': 'application/json',
-        //         Authorization: localStorage.getItem('token')
-        //     }
-        // });
-        // const data = await request.json();
-        // if (data.status === 'Success') {
-        //     alert('User deleted successfully');
-        //     localStorage.clear();
-        //     window.location.reload();
-        // }
+        const request = await fetch(Global.url + 'post/delete/' + postId, {
+            method: 'DELETE',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': localStorage.getItem('token')
+            }
+        })
+        const data = await request.json();
+        if (data.status === 'Success') {
+            alert('Post deleted successfully');
+            setTimeout(() => {
+                navigate('/blog/user/' + auth._id);
+            }, 500)
+        }
     }
     
     return (

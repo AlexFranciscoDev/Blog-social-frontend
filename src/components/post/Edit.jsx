@@ -144,8 +144,6 @@ export const Edit = () => {
                                 <p className='nick'>@{author.nick}</p>
                             </div>
                             <Link to={'/blog/post/' + params.id} ><button className='btn btn-justify'>View post</button></Link>
-                            <button className='btn btn-justify' onClick={() => setIsOpen(true)}>Delete post</button>
-                            {isOpen && <ModalPost setIsOpen={setIsOpen} />}
                         </div>
                     </div>
                 </div>

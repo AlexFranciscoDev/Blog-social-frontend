@@ -35,6 +35,11 @@ a {
     color: var(--main-color);
 }
 
+.link-danger {
+    color: red;
+    cursor: pointer;
+}
+
 .container {
     padding: 50px 5%;
 }

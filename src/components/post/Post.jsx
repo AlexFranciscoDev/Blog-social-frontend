@@ -27,11 +27,18 @@ export const Post = () => {
             }
         });
         const response = await request.json();
+        console.log(response);
         if (response.status === 'Success') {
             setPost(response.post);
             setAuthor(response.post.author);
             setCreatedAt(response.post.created_at);
         }
+    }
+    /**
+     * getComments
+     */
+    const getComments = async () => {
+
     }
     return (
         <>
