@@ -1,0 +1,28 @@
+.profile-img {
+    border-radius: 100%;
+}
+
+.comment-author {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 8px;
+}
+
+.comment-content {
+    margin-bottom: 13px;
+}
+
+.comment-responses {
+    margin-left: 30px;
+}
+
+.response-title {
+    font-weight: 400;
+    color: var(--main-color);
+    margin-bottom: 10px;
+}
+
+.response-content {
+    color: var(--main-color);
+}

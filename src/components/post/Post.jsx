@@ -4,13 +4,15 @@ import useProfile from '../../hooks/useProfile';
 import { Global } from '../../helpers/Global';
 import useAuth from '../../hooks/useAuth';
 import ReactTimeAgo from 'react-time-ago';
+import '../../assets/css/comment.css';
 
 export const Post = () => {
     const params = useParams();
-    const {auth} = useAuth();
+    const { auth } = useAuth();
     const [author, setAuthor] = useState({});
     const [post, setPost] = useState({});
     const [createdAt, setCreatedAt] = useState('');
+    const [comments, setComments] = useState([]);
     useEffect(() => {
         getPost();
     }, [])
@@ -29,17 +31,40 @@ export const Post = () => {
         const response = await request.json();
         console.log(response);
         if (response.status === 'Success') {
+            // Post information
             setPost(response.post);
+            // Post author
             setAuthor(response.post.author);
+            // Post date
             setCreatedAt(response.post.created_at);
+            // Post comments
+            if (response.post.comments) {
+                setComments(response.post.comments)
+            }
         }
     }
-    /**
-     * getComments
-     */
-    const getComments = async () => {
 
+    /**
+     * addComment
+     */
+    const addComment = async (e) => {
+        e.preventDefault();
+        let content = e.target.comment.value;
+        console.log(content);
+        const request = await fetch(Global.url + 'comment/save/' + params.id, {
+            method: 'POST',
+            body: JSON.stringify(content), // Convertir a JSON
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': localStorage.getItem('token')
+            }
+        });
+        const data = await request.json();
+        if (data.status === 'Success') {
+            console.log(data.comment);
+        }
     }
+
     return (
         <>
             <div className='container'>
@@ -52,6 +77,47 @@ export const Post = () => {
                         }
                         <p>{post.content}</p>
                         <h3 className='subtitle'>Comments:</h3>
+                        {
+                            comments.map((comment) => {
+                                return (
+                                    <div className='comment-container' key={comment._id}>
+                                        <div className='comment-author'>
+                                            <img width='30' className='profile-img' src={Global.url + 'user/profileImage/' + comment.author.image} alt="profile-img" />
+                                            <span>{comment.author.name} {comment.author.surname}</span>
+                                        </div>
+                                        <p className='comment-content'>{comment.content}</p>
+                                        <div className="comment-responses">
+                                            {comment.responses.length > 0 && <h4 className='response-title'>Responses</h4>}
+                                            {comment.responses ?
+                                                comment.responses.map((response) => {
+                                                    return (
+                                                        <div className='comment-container' key={response._id}>
+                                                            <div className='comment-author'>
+                                                                <img width='30' className='profile-img' src={Global.url + 'user/profileImage/' + response.author.image} alt="profile-img" />
+                                                                <span>{response.author.name} {response.author.surname}</span>
+                                                            </div>
+                                                            <p className='response-content'>{response.content}</p>
+                                                        </div>
+                                                    )
+                                                })
+
+                                                :
+                                                ''
+                                            }
+                                        </div>
+                                    </div>
+
+                                )
+                            })
+                        }
+                        <h3 className='subtitle'>What do you think?</h3>
+                        <form onSubmit={addComment}>
+                            <label htmlFor="comment">
+                                <textarea name="comment" cols="30" rows="4" placeholder='Message...'>
+                                </textarea>
+                            </label>
+                            <input type="submit" className='btn' value="Add comment" />
+                        </form>
                     </div>
 
                     <div className='sidebar'>
@@ -67,9 +133,9 @@ export const Post = () => {
                             author._id === auth._id &&
                             < Link to={'/blog/edit/' + params.id} ><button className='btn btn-justify'>Edit post</button></Link>
                         }
+                    </div>
                 </div>
-            </div>
-        </div >
+            </div >
         </>
     )
 }
