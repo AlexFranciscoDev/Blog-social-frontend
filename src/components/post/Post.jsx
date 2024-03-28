@@ -13,6 +13,7 @@ export const Post = () => {
     const [post, setPost] = useState({});
     const [createdAt, setCreatedAt] = useState('');
     const [comments, setComments] = useState([]);
+    const [expandedComments, setExpandedComments] = useState([]);
     useEffect(() => {
         getPost();
     }, [])
@@ -49,19 +50,35 @@ export const Post = () => {
      */
     const addComment = async (e) => {
         e.preventDefault();
-        let content = e.target.comment.value;
-        console.log(content);
+        let comment = e.target.comment.value;
+        const newComment = {
+            content: comment
+        };
         const request = await fetch(Global.url + 'comment/save/' + params.id, {
             method: 'POST',
-            body: JSON.stringify(content), // Convertir a JSON
+            body: JSON.stringify(newComment), // Convertir a JSON
             headers: {
                 'Content-Type': 'application/json',
                 'Authorization': localStorage.getItem('token')
             }
         });
         const data = await request.json();
+        console.log(data);
         if (data.status === 'Success') {
-            console.log(data.comment);
+            setComments([...comments, data.comment]);
+            getPost(); // Volver a cargar el post para recoger los últimos comentarios
+        }
+
+    }
+    /**
+     * toggleCommentResponse
+     * toggle only the response which i clicked previously
+     */
+    const toggleCommentResponse = (commentId) => {
+        if (expandedComments.includes(commentId)) {
+            setExpandedComments(expandedComments.filter(id => id !== commentId))
+        } else {
+            setExpandedComments([...expandedComments, commentId]);
         }
     }
 
@@ -105,6 +122,17 @@ export const Post = () => {
                                                 ''
                                             }
                                         </div>
+                                        {/* Response form */}
+                                        <button className='respond' onClick={() => toggleCommentResponse(comment._id)}>Respond</button>
+                                        {expandedComments.includes(comment._id) && (
+                                            <form onSubmit={addComment}>
+                                                <label htmlFor="comment">
+                                                    <textarea name="comment" cols="30" rows="1" placeholder='Message...'>
+                                                    </textarea>
+                                                </label>
+                                                <input type="submit" className='btn' value="Add comment" />
+                                            </form>
+                                        )}
                                     </div>
 
                                 )
