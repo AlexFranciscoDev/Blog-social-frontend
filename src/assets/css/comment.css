@@ -10,7 +10,7 @@
 }
 
 .comment-content {
-    margin-bottom: 13px;
+    margin-bottom: 5px;
 }
 
 .comment-responses {
@@ -34,4 +34,9 @@
     border: none;
     border-radius: 50px;
     margin-bottom: 10px;
+}
+
+.comment-buttons {
+    display: flex;
+    gap: 10px;
 }

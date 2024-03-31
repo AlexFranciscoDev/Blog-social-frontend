@@ -14,6 +14,7 @@ export const Post = () => {
     const [createdAt, setCreatedAt] = useState('');
     const [comments, setComments] = useState([]);
     const [expandedComments, setExpandedComments] = useState([]);
+    const [expandedEditComments, setExpandedEditComments] = useState([]);
     useEffect(() => {
         getPost();
     }, [])
@@ -63,12 +64,49 @@ export const Post = () => {
             }
         });
         const data = await request.json();
-        console.log(data);
         if (data.status === 'Success') {
             setComments([...comments, data.comment]);
             getPost(); // Volver a cargar el post para recoger los últimos comentarios
         }
 
+    }
+
+    /**
+     * editComment
+     */
+    const editComment = async (e, commentId) => {
+        console.log('editing comment');
+        console.log(commentId);
+        e.preventDefault();
+        let content = e.target.content.value;
+        const request = await fetch(Global.url + 'comment/edit/' + commentId, {
+            method: 'PUT',
+            body: JSON.stringify(content),
+            headers: {
+                'Authorization': localStorage.getItem('token')
+            }
+        }) 
+        const data = request.json();
+        if (data.status === 'Success') {
+            console.log('comment edited successfully');
+        }
+    }
+    /**
+     * deleteComment
+     */
+    const deleteComment = async (commentId) => {
+        const request = await fetch(Global.url + 'comment/delete/' + commentId, {
+            method: 'DELETE',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': localStorage.getItem('token')
+            }
+        });
+        console.log(request);
+        const data = await request.json();
+        if (data.status === 'Success') {
+            getPost();
+        }
     }
     /**
      * toggleCommentResponse
@@ -79,6 +117,14 @@ export const Post = () => {
             setExpandedComments(expandedComments.filter(id => id !== commentId))
         } else {
             setExpandedComments([...expandedComments, commentId]);
+        }
+    }
+
+    const toggleEditComment = (commentId) => {
+        if (expandedEditComments.includes(commentId)) {
+            setExpandedEditComments(expandedEditComments.filter(id => id !== commentId))
+        } else {
+            setExpandedEditComments([...expandedEditComments, commentId]);
         }
     }
 
@@ -103,6 +149,25 @@ export const Post = () => {
                                             <span>{comment.author.name} {comment.author.surname}</span>
                                         </div>
                                         <p className='comment-content'>{comment.content}</p>
+                                        {auth._id === comment.author._id &&
+                                            <div>
+                                                <div className='comment-buttons'>
+                                                    <button className='respond' onClick={() => toggleEditComment(comment._id)}>Edit comment</button>
+                                                    <a className='link-danger' onClick={() => deleteComment(comment._id)}>Delete comment</a>
+                                                </div>
+                                                <div>
+                                                    {expandedEditComments.includes(comment._id) && (
+                                                        <form onSubmit={(e) => { e.preventDefault(); editComment(e, comment._id); }}>
+                                                            <label htmlFor="content">
+                                                                <textarea name="content" cols="30" rows="1" placeholder='Edit...' defaultValue={comment.content}>
+                                                                </textarea>
+                                                            </label>
+                                                            <input type="submit" className='btn' value="Add comment" />
+                                                        </form>
+                                                    )}
+                                                </div>
+                                            </div>
+                                        }
                                         <div className="comment-responses">
                                             {comment.responses.length > 0 && <h4 className='response-title'>Responses</h4>}
                                             {comment.responses ?
