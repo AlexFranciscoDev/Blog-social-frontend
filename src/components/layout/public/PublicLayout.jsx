@@ -4,7 +4,7 @@ import { Header } from './Header';
 import useAuth from '../../../hooks/useAuth';
 
 export const PublicLayout = () => {
-  const { auth } = useAuth();
+  const { auth = {} } = useAuth();
   return (
     <>
         <Header></Header>

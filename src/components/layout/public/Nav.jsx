@@ -11,7 +11,7 @@ export const Nav = () => {
                     </Link>
                     <div className='navbar-btn'>
                         <Link to='/login'>
-                            <button className='btn'>Log in</button>
+                            <button className='btn' data-testid='login'>Log in</button>
                         </Link>
                         <Link to='/signup'>
                             <button className='btn'>Sign up</button>

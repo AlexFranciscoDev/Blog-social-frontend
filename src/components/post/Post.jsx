@@ -15,6 +15,7 @@ export const Post = () => {
     const [comments, setComments] = useState([]);
     const [expandedComments, setExpandedComments] = useState([]);
     const [expandedEditComments, setExpandedEditComments] = useState([]);
+    const [expandedEditResponses, setExpandedEditResponses] = useState([]);
     useEffect(() => {
         getPost();
     }, [])
@@ -31,7 +32,6 @@ export const Post = () => {
             }
         });
         const response = await request.json();
-        console.log(response);
         if (response.status === 'Success') {
             // Post information
             setPost(response.post);
@@ -72,23 +72,52 @@ export const Post = () => {
     }
 
     /**
+     * addRespond
+     */
+    const addRespond = async (e, commentId) => {
+        e.preventDefault();
+        console.log('addding respond to comment');
+        let respond = e.target.respond.value;
+        console.log('respond: ' + respond);
+        let newRespond = {
+            content: respond
+        }
+        const request = await fetch(Global.url + 'comment/reply/' + commentId, {
+            method: 'POST',
+            body: JSON.stringify(newRespond),
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': localStorage.getItem('token')
+            }
+        })
+        const data = await request.json();
+        if (data.status === 'Success') {
+            toggleCommentResponse(commentId);
+            getPost(); // Volver a cargar el post para recoger los últimos comentarios
+        }
+    }
+
+    /**
      * editComment
      */
     const editComment = async (e, commentId) => {
-        console.log('editing comment');
-        console.log(commentId);
         e.preventDefault();
-        let content = e.target.content.value;
+        let contentValue = e.target.content.value;
+        let content = { content: contentValue };
         const request = await fetch(Global.url + 'comment/edit/' + commentId, {
             method: 'PUT',
             body: JSON.stringify(content),
             headers: {
+                'Content-Type': 'application/json',
                 'Authorization': localStorage.getItem('token')
             }
-        }) 
-        const data = request.json();
+        })
+        const data = await request.json();
         if (data.status === 'Success') {
             console.log('comment edited successfully');
+            toggleEditComment(commentId);
+            toggleEditResponse(commentId);
+            getPost();
         }
     }
     /**
@@ -102,7 +131,6 @@ export const Post = () => {
                 'Authorization': localStorage.getItem('token')
             }
         });
-        console.log(request);
         const data = await request.json();
         if (data.status === 'Success') {
             getPost();
@@ -128,6 +156,14 @@ export const Post = () => {
         }
     }
 
+    const toggleEditResponse = (commentId) => {
+        if (expandedEditResponses.includes(commentId)) {
+            setExpandedEditResponses(expandedEditResponses.filter(id => id !== commentId))
+        } else {
+            setExpandedEditResponses([...expandedEditResponses, commentId]);
+        }
+    }
+
     return (
         <>
             <div className='container'>
@@ -140,6 +176,7 @@ export const Post = () => {
                         }
                         <p>{post.content}</p>
                         <h3 className='subtitle'>Comments:</h3>
+                        {/* Comments */}
                         {
                             comments.map((comment) => {
                                 return (
@@ -162,12 +199,13 @@ export const Post = () => {
                                                                 <textarea name="content" cols="30" rows="1" placeholder='Edit...' defaultValue={comment.content}>
                                                                 </textarea>
                                                             </label>
-                                                            <input type="submit" className='btn' value="Add comment" />
+                                                            <input type="submit" className='btn' value="Edit comment" />
                                                         </form>
                                                     )}
                                                 </div>
                                             </div>
                                         }
+                                        {/* Responses */}
                                         <div className="comment-responses">
                                             {comment.responses.length > 0 && <h4 className='response-title'>Responses</h4>}
                                             {comment.responses ?
@@ -179,6 +217,25 @@ export const Post = () => {
                                                                 <span>{response.author.name} {response.author.surname}</span>
                                                             </div>
                                                             <p className='response-content'>{response.content}</p>
+                                                            {auth._id === response.author._id &&
+                                                                <div>
+                                                                    <div className='comment-buttons'>
+                                                                        <button className='respond' onClick={() => toggleEditResponse(response._id)}>Edit response</button>
+                                                                        <a className='link-danger' onClick={() => deleteComment(response._id)}>Delete response</a>
+                                                                    </div>
+                                                                    <div>
+                                                                        {expandedEditResponses.includes(response._id) && (
+                                                                            <form onSubmit={(e) => { e.preventDefault(); editComment(e, response._id); }}>
+                                                                                <label htmlFor="content">
+                                                                                    <textarea name="content" cols="30" rows="1" placeholder='Edit...' defaultValue={response.content}>
+                                                                                    </textarea>
+                                                                                </label>
+                                                                                <input type="submit" className='btn' value="Edit comment" />
+                                                                            </form>
+                                                                        )}
+                                                                    </div>
+                                                                </div>
+                                                            }
                                                         </div>
                                                     )
                                                 })
@@ -190,9 +247,9 @@ export const Post = () => {
                                         {/* Response form */}
                                         <button className='respond' onClick={() => toggleCommentResponse(comment._id)}>Respond</button>
                                         {expandedComments.includes(comment._id) && (
-                                            <form onSubmit={addComment}>
-                                                <label htmlFor="comment">
-                                                    <textarea name="comment" cols="30" rows="1" placeholder='Message...'>
+                                            <form onSubmit={(e) => { e.preventDefault(); addRespond(e, comment._id); }}>
+                                                <label htmlFor="respond">
+                                                    <textarea name="respond" cols="30" rows="1" placeholder='Message...'>
                                                     </textarea>
                                                 </label>
                                                 <input type="submit" className='btn' value="Add comment" />
