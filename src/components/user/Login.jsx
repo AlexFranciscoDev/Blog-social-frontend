@@ -41,7 +41,7 @@ export const Login = () => {
       <div className="signup">
         <div className="section-img">
           <h1 className='header-login'>Welcome to Our Digital Square: Where Connections Come to Life</h1>
-          <img className='img-login' src="../src/assets/img/blog-login.svg" alt='signup' />
+          <img className='img-login' src="/img/blog-login.svg" alt='signup' />
         </div>
         <div className='section-form'>
           {loggedIn == 'Logged in' && <span className='alert alert-success'>You logged in succesfully</span>}
