@@ -54,7 +54,7 @@ export const Signup = () => {
     <div className='container'>
       <div className="signup">
         <div className="section-img">
-          <img className='img-home' src="/img/blog-post.svg" alt='signup' />
+          <img className='img-home' src="/img/blog-post.svg" alt='signup-img' />
         </div>
         <div className='section-form'>
           {saved == 'Saved' && <span className='alert alert-success'>User registed succesfully</span>}
