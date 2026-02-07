@@ -1,8 +1,12 @@
 import React, { useState } from 'react'
+import { useNavigate } from 'react-router-dom';
 import { Global } from '../../helpers/Global';
 
 export const New = () => {
   const [ postSaved, setPostSaved ] = useState('');
+  const navigate = useNavigate();
+  const userId = localStorage.getItem('user')._id;
+
   const newPost = async (e) => {
     e.preventDefault();
     const { title, content, featuredImage } = e.target;
@@ -28,7 +32,12 @@ export const New = () => {
       }
     })
     const data = await request.json();
-    data.status === 'Success' ? setPostSaved('Saved') : setPostSaved('Error');
+    if (data.status === 'Success') {
+      setPostSaved('Saved');
+      setTimeout(() => navigate('/blog/posts/' + userId), 2000);
+    } else {
+      setPostSaved('Error');
+    }
   }
   return (
     <>
