@@ -46,9 +46,13 @@ export const Discover = () => {
         {posts.map(post => {
           return (
             <div className="post" key={post._id}>
-              <img src={Global.url + 'post/postImage/' + post.image} className='post-img' alt="post-img" />
+              <Link className="link" to={'/blog/post/' + post._id}>
+                <img src={Global.url + 'post/postImage/' + post.image} className='post-img' alt="post-img" />
+              </Link>
               <div className="post-contain">
-                <h3 className='post-title'>{post.title}</h3>
+                <Link className="link" to={'/blog/post/' + post._id}>
+                  <h3 className='post-title'>{post.title}</h3>
+                </Link>
                 <p className='post-content'>{post.content}</p>
 
                 <div className='post-details'>

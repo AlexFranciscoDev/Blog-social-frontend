@@ -10,6 +10,8 @@ import useAuth from '../hooks/useAuth';
 import { Posts } from '../components/post/Posts';
 import { Profile } from '../components/user/Profile';
 import { Logout } from '../components/user/Logout';
+import Counter  from "../components/Counter";
+import ParentComponent from '../components/ParentComponent';
 import { New } from '../components/post/New';
 import { EditProfile } from '../components/user/EditProfile';
 import { Edit } from '../components/post/Edit';
@@ -35,6 +37,8 @@ export const Routing = () => {
               <Route path='user/:id' element={<Profile/>}></Route>
               <Route path='edit-user/:id' element={<EditProfile/>}></Route>
               <Route path='logout' element={<Logout/>}></Route>
+              <Route path='counter' element={<Counter/>}></Route>
+              <Route path='parent' element={<ParentComponent/>}></Route>
             </Route>
             <Route path='*' element={
               <>

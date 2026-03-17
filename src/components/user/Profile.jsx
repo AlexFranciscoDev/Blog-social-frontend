@@ -16,7 +16,7 @@ export const Profile = () => {
   const params = useParams();
   const token = localStorage.getItem('token');
   const [isOpen, setIsOpen] = useState(false);
-  const { user, getProfileData } = useProfile(params.id); // Calling useProfile hook
+  const { user, getProfileData } = useProfile(params.id); // Calling useProfile hook to get the data of user
   // First useEffect when component is loaded
   useEffect(() => {
     getProfileData();
@@ -59,9 +59,9 @@ export const Profile = () => {
           {posts.map(post => {
             return (
               <div className="post" key={post._id}>
-                <img src={Global.url + 'post/postImage/' + post.image} className='post-img' alt="post-img" />
+                <Link className="link" to={'/blog/post/' + post._id}><img src={Global.url + 'post/postImage/' + post.image} className='post-img' alt="post-img" /></Link>
                 <div className="post-contain">
-                  <h3 className='post-title'>{post.title}</h3>
+                  <Link className="link" to={'/blog/post/' + post._id}><h3 style={{color: 'black'}} className='post-title'>{post.title}</h3></Link>
                   <p className='post-content'>{post.content}</p>
                   <div className='post-details'>
                     <div className='post-links'>
