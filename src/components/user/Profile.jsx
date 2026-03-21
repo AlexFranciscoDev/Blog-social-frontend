@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Global } from '../../helpers/Global';
+import { getPostImageUrl, getProfileImageUrl } from '../../helpers/imageHelpers';
 // Import time ago
 import ReactTimeAgo from 'react-time-ago';
 import useAuth from '../../hooks/useAuth';
@@ -59,7 +60,7 @@ export const Profile = () => {
           {posts.map(post => {
             return (
               <div className="post" key={post._id}>
-                <Link className="link" to={'/blog/post/' + post._id}><img src={Global.url + 'post/postImage/' + post.image} className='post-img' alt="post-img" /></Link>
+                <Link className="link" to={'/blog/post/' + post._id}><img src={getPostImageUrl(post.image)} className='post-img' alt="post-img" onError={(e) => { e.target.src = '/img/blog-post.svg' }} /></Link>
                 <div className="post-contain">
                   <Link className="link" to={'/blog/post/' + post._id}><h3 style={{color: 'black'}} className='post-title'>{post.title}</h3></Link>
                   <p className='post-content'>{post.content}</p>
@@ -86,10 +87,7 @@ export const Profile = () => {
         </div>
         <div className='sidebar'>
           <div className='profile'>
-            {user.image !== 'default.png' ?
-              <img className='profile-img' width='90' src={Global.url + 'user/profileimage/' + user.image} alt="user-img" />
-              :
-              <img className='profile-img' width='90' src={Global.url + 'user/profileimage/default.jpg'} alt="user-img" />}
+            <img className='profile-img' width='90' src={getProfileImageUrl(user.image)} alt="user-img" />
             <h3 className='username'>{user.name} {user.surname}</h3>
             <p className='nick'>@{user.nick}</p>
           </div>

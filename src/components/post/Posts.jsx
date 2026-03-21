@@ -3,6 +3,7 @@ import useAuth from '../../hooks/useAuth';
 import useProfile from '../../hooks/useProfile';
 import { Link } from 'react-router-dom';
 import { Global } from '../../helpers/Global';
+import { getPostImageUrl } from '../../helpers/imageHelpers';
 import ReactTimeAgo from 'react-time-ago';
 import { ModalPost } from '../post/ModalPost';
 /**
@@ -112,7 +113,7 @@ export const Posts = () => {
             return (
               <div className="post" key={post._id}>
                 <Link className="link" to={'/blog/post/' + post._id}>
-                  <img src={Global.url + 'post/postImage/' + post.image} className='post-img' alt="post-img" />
+                  <img src={getPostImageUrl(post.image)} className='post-img' alt="post-img" onError={(e) => { e.target.src = '/img/blog-post.svg' }} />
                 </Link>
                 <div className="post-contain">
                   <Link className="link" to={'/blog/post/' + post._id}>

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Global } from '../../helpers/Global';
+import { getProfileImageUrl } from '../../helpers/imageHelpers';
 import * as Yup from 'yup';
 import { useFormik } from 'formik';
 import useAuth from '../../hooks/useAuth';
@@ -209,10 +210,7 @@ export const EditProfile = () => {
                         </div>
                         <div className='sidebar'>
                             <div className='profile'>
-                                {user.image !== 'default.png' ?
-                                    <img className='profile-img' id='profile-img' width='90' src={Global.url + 'user/profileimage/' + user.image} alt="user-img" />
-                                    :
-                                    <img className='profile-img' id='profile-img' width='90' src={Global.url + 'user/profileimage/default.jpg'} alt="user-img" />}
+                                <img className='profile-img' id='profile-img' width='90' src={getProfileImageUrl(user.image)} alt="user-img" />
                                 <h3 className='username'>{user.name} {user.surname}</h3>
                                 <p className='nick'>@{user.nick}</p>
                                 <form onSubmit={changeProfilePicture}>
