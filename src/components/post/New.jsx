@@ -7,23 +7,24 @@ export const New = () => {
   const navigate = useNavigate();
   const userId = localStorage.getItem('user')._id;
 
+  const MAX_SIZE = 5 * 1024 * 1024; // 5 MB
+
   const newPost = async (e) => {
     e.preventDefault();
-    const { title, content, featuredImage } = e.target;
+    const { title, content } = e.target;
     const imageInput = document.querySelector('#featuredImage');
     const imageFile = imageInput.files[0];
+
+    if (imageFile && imageFile.size > MAX_SIZE) {
+      setPostSaved('SizeError');
+      return;
+    }
+
     const formData = new FormData();
-    let newPost = {
-      title: title.value,
-      content: content.value,
-      featuredImage: imageFile
-    }
-    for (const [fieldName, fieldValue] of Object.entries(newPost)) {
-      formData.append(fieldName, fieldValue);
-    }
-    for (const value of formData.values()) {
-      console.log(value);
-    }
+    formData.append('title', title.value);
+    formData.append('content', content.value);
+    if (imageFile) formData.append('featuredImage', imageFile);
+
     const request = await fetch(Global.url + 'post/save', {
       method: 'POST',
       body: formData,
@@ -46,6 +47,7 @@ export const New = () => {
           <div className="form-container">
             {postSaved == 'Saved' && <span className='alert alert-success'>Post saved succesfully</span>}
             {postSaved == 'Error' && <span className='alert alert-danger'>Post not saved</span>}
+            {postSaved == 'SizeError' && <span className='alert alert-danger'>Image too large. Maximum size is 5 MB.</span>}
             <form onSubmit={newPost}>
               <div className='form-row'>
                 <div className='form-group'>

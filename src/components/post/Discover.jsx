@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom';
 import { Global } from '../../helpers/Global';
+import { getPostImageUrl, getProfileImageUrl } from '../../helpers/imageHelpers';
 import useAuth from '../../hooks/useAuth';
 // Import time ago
 import ReactTimeAgo from 'react-time-ago';
@@ -27,6 +28,7 @@ export const Discover = () => {
       }
     });
     const response = await request.json();
+    console.log(response);
     if (response.status === 'Success') {
       if (posts.length > 0) {
         let newPosts = await response.posts.docs;
@@ -47,7 +49,7 @@ export const Discover = () => {
           return (
             <div className="post" key={post._id}>
               <Link className="link" to={'/blog/post/' + post._id}>
-                <img src={Global.url + 'post/postImage/' + post.image} className='post-img' alt="post-img" />
+                <img src={getPostImageUrl(post.image)} className='post-img' alt="post-img" onError={(e) => { e.target.src = '/img/blog-post.svg' }} />
               </Link>
               <div className="post-contain">
                 <Link className="link" to={'/blog/post/' + post._id}>
@@ -59,11 +61,7 @@ export const Discover = () => {
                   <Link className="link" to={'/blog/post/' + post._id}>View more</Link>
                   <div className="post-author">
                     <span className='post-created-at'><ReactTimeAgo date={new Date(post.created_at)} locale='en-EN' /></span>
-                    {post.author.image == 'default.png' ?
-                      <img className='post-author-image' src={Global.url + 'user/profileimage/default.jpg'} width='40' alt="post-author" />
-                      :
-                      <img className='post-author-image' src={Global.url + 'user/profileimage/' + post.author.image} width='40' alt="post-author" />
-                    }
+                    <img className='post-author-image' src={getProfileImageUrl(post.author.image)} width='40' alt="post-author" />
                     <span className='post-author-name'><Link to={'/blog/user/' + post.author._id} className='link'>@{post.author.nick}</Link></span>
                   </div>
                 </div>

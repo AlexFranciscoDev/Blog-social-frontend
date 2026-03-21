@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import useProfile from '../../hooks/useProfile';
 import { Global } from '../../helpers/Global';
+import { getPostImageUrl, getProfileImageUrl } from '../../helpers/imageHelpers';
 import useAuth from '../../hooks/useAuth';
 import ReactTimeAgo from 'react-time-ago';
 import { ModalPost } from './ModalPost';
@@ -105,7 +106,7 @@ export const Edit = () => {
                 <div className='container'>
                     <div className='singlepost-container'>
                         <div className='post-container'>
-                            <img className='postImage' src={Global.url + 'post/postImage/' + post.image} alt="post-img" />
+                            <img className='postImage' src={getPostImageUrl(post.image)} alt="post-img" onError={(e) => { e.target.src = '/img/blog-post.svg' }} />
                             {postImageMessage == 'Image updated' && <span className='alert alert-success'>Image changed succesfully</span>}
                             {postImageMessage == 'Error' && <span className='alert alert-danger'>An error occurred</span>}
                             <form className='changePostImg' onSubmit={changePostPicture}>
@@ -136,10 +137,7 @@ export const Edit = () => {
 
                         <div className='sidebar'>
                             <div className='profile'>
-                                {author.image !== 'default.png' ?
-                                    <img className='profile-img' width='90' src={Global.url + 'user/profileimage/' + author.image} alt="user-img" />
-                                    :
-                                    <img className='profile-img' width='90' src={Global.url + 'user/profileimage/default.jpg'} alt="user-img" />}
+                                <img className='profile-img' width='90' src={getProfileImageUrl(author.image)} alt="user-img" />
                                 <h3 className='username'>{author.name} {author.surname}</h3>
                                 <p className='nick'>@{author.nick}</p>
                             </div>
