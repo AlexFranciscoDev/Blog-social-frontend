@@ -68,10 +68,12 @@ export const Profile = () => {
                     <div className='post-links'>
                       <Link className="link" to={'/blog/post/' + post._id}>View more</Link>
                       {auth._id === user._id &&
-                      <Link className="link" to={'/blog/edit/' + post._id}>Edit post</Link>
+                      <div className="edit-delete-btn">
+                        <Link className="link" to={'/blog/edit/' + post._id}>Edit post</Link>
+                        <a onClick={() => setIsOpen(true)} className='link-danger'>Delete post</a>
+                        {isOpen && <ModalPost setIsOpen={setIsOpen} postId={post._id}/>}
+                      </div>
                       }
-                      <a onClick={() => setIsOpen(true)} className='link-danger'>Delete post</a>
-                      {isOpen && <ModalPost setIsOpen={setIsOpen} postId={post._id}/>}
                     </div>
                     <span className='post-created-at'><ReactTimeAgo date={new Date(post.created_at)} locale='en-EN' /></span>
                   </div>
