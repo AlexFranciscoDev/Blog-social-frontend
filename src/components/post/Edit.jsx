@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, useNavigate, Link } from 'react-router-dom';
 import useProfile from '../../hooks/useProfile';
 import { Global } from '../../helpers/Global';
 import { getPostImageUrl, getProfileImageUrl } from '../../helpers/imageHelpers';
@@ -9,6 +9,7 @@ import { ModalPost } from './ModalPost';
 
 export const Edit = () => {
     const params = useParams();
+    const navigate = useNavigate();
     const [author, setAuthor] = useState({});
     const [post, setPost] = useState({});
     const [postEdited, setPostEdited] = useState('');
@@ -61,6 +62,11 @@ export const Edit = () => {
         })
         const data = await request.json();
         data.status === 'Success' ? setPostEdited('Updated') : setPostEdited('Error');
+        if (data.status === "Success") {
+            setTimeout(() => {
+                navigate(`/blog/post/${params.id}`);
+            }, 3000);
+        }
     }
 
     /**

@@ -124,6 +124,11 @@
     clear: both;
 }
 
+.edit-delete-btn {
+    display: flex;
+    gap: 13px;
+}
+
 .changePostImg {
     width: 30%;
     float: right;

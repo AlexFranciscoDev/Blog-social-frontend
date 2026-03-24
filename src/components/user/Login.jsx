@@ -28,13 +28,13 @@ export const Login = () => {
       setLoggedIn('Logged in');
       localStorage.setItem('user', JSON.stringify(data.user));
       localStorage.setItem('token', data.token);
+      setTimeout(() => {
+        window.location.reload();
+      }, 1500)
     } else {
       setLoggedIn('Error');
       setErrorMessage(data.message);
     }
-    setTimeout(() => {
-      window.location.reload();
-    }, 1500)
   }
   return (
     <div className='container'>

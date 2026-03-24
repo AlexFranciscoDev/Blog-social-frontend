@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import * as Yup from 'yup';
 import { useFormik } from 'formik';
 import { Global } from '../../helpers/Global';
@@ -28,6 +28,7 @@ export const Signup = () => {
  
   const [newUser, setNewUser] = useState({});
   const [saved, setSaved] = useState('Saving user');
+  const navigate = useNavigate();
 
   const formik = useFormik({
     initialValues: {},
@@ -48,6 +49,9 @@ export const Signup = () => {
     const data = await request.json();
     console.log(data);
     data.status === 'Success' ? setSaved('Saved') : setSaved('Error');
+    setTimeout(() => {
+      navigate("/login");
+    }, 3000);
   }
 
   return (

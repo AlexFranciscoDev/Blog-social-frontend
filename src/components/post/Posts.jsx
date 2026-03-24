@@ -65,7 +65,7 @@ export const Posts = () => {
   const [posts, setPosts] = useState([]);
   const [page, setPage] = useState(1);
   const [more, setMore] = useState(true);
-  const [isOpen, setIsOpen] = useState(false);
+  const [modalPostId, setModalPostId] = useState(null);
   const token = localStorage.getItem('token');
 
   useEffect(() => {
@@ -126,8 +126,8 @@ export const Posts = () => {
                       {auth._id === user._id &&
                         <Link className="link" to={'/blog/edit/' + post._id}>Edit post</Link>
                       }
-                      <a onClick={() => setIsOpen(true)} className='link-danger'>Delete post</a>
-                      {isOpen && <ModalPost setIsOpen={setIsOpen} postId={post._id} />}
+                      <a onClick={() => setModalPostId(post._id)} className='link-danger'>Delete post</a>
+                      {modalPostId === post._id && <ModalPost setIsOpen={() => setModalPostId(null)} postId={post._id} />}
                     </div>
                     <span className='post-created-at'><ReactTimeAgo date={new Date(post.created_at)} locale='en-EN' /></span>
                   </div>
