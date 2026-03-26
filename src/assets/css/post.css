@@ -49,11 +49,14 @@
     justify-content: space-between;
     align-items: center;
     margin-top: 15px;
+    flex-wrap: wrap;
+    gap: 8px;
 }
 
 .post-links {
     display: flex;
     gap: 15px;
+    flex-wrap: wrap;
 }
 
 .post-author {
@@ -135,4 +138,52 @@
     position: relative;
     margin-top: -140px;
     margin-right: 30px;
+}
+
+/* Responsive — Tablet */
+@media (max-width: 900px) {
+    .posts-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+}
+
+/* Responsive — Mobile */
+@media (max-width: 600px) {
+    .posts-container {
+        grid-template-columns: 1fr;
+        padding: 4% 5%;
+        gap: 20px;
+    }
+
+    .myposts-container {
+        padding: 4% 5%;
+    }
+
+    .post-img {
+        height: 200px;
+    }
+
+    .singlepost-container {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            'post'
+            'sidebar';
+        grid-gap: 20px 0;
+    }
+
+    .singlepost-container .post-container {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .singlepost-container .sidebar {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .changePostImg {
+        width: 60%;
+        margin-top: -80px;
+    }
 }
